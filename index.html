@@ -1,0 +1,4074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { background-color: white; }
+    /* =====================================================
+   NUMEROLOGY WEBSITE - COMPLETE STYLES
+   ===================================================== */
+/* ----- CSS Variables ----- */
+:root {
+    /* Colors */
+    --color-bg-dark: #0a0a0f;
+    --color-bg-medium: #12121a;
+    --color-bg-light: #1a1a25;
+    --color-bg-card: #1e1e2a;
+    --color-primary: #8b5cf6;
+    --color-primary-light: #a78bfa;
+    --color-primary-dark: #7c3aed;
+    --color-secondary: #06b6d4;
+    --color-secondary-light: #22d3ee;
+    --color-accent: #f59e0b;
+    --color-accent-light: #fbbf24;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #64748b;
+    --color-border: rgba(139, 92, 246, 0.2);
+    --color-border-light: rgba(255, 255, 255, 0.1);
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+    --gradient-dark: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+    --gradient-card: linear-gradient(145deg, rgba(30, 30, 42, 0.8) 0%, rgba(26, 26, 37, 0.9) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+    /* Typography */
+    --font-display: 'Cinzel', serif;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Nunito Sans', sans-serif;
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.3);
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+    
+    /* Chakra Colors */
+    --chakra-1: #ff0000;
+    --chakra-2: #ff7f00;
+    --chakra-3: #ffff00;
+    --chakra-4: #00ff00;
+    --chakra-5: #00bfff;
+    --chakra-6: #4b0082;
+    --chakra-7: #9400d3;
+}
+/* ----- Reset & Base ----- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+body {
+    font-family: var(--font-sans);
+    background: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+/* ----- Utility Classes ----- */
+.hidden {
+    display: none !important;
+}
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+.highlight {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+/* ----- Loading Overlay ----- */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 15, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+.loading-content {
+    text-align: center;
+}
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-xl);
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.loading-text {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+}
+.loading-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+.loading-steps .step {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    transition: var(--transition-normal);
+}
+.loading-steps .step.active {
+    color: var(--color-primary-light);
+}
+.loading-steps .step.completed {
+    color: var(--color-success);
+}
+/* ----- Hero Section ----- */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: var(--spacing-2xl);
+    overflow: hidden;
+}
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.7), transparent);
+    background-size: 350px 200px;
+    animation: twinkle 5s ease-in-out infinite;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+.constellation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-glow);
+    opacity: 0.5;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+}
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-lg);
+    text-shadow: 0 0 40px rgba(139, 92, 246, 0.3);
+}
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-2xl);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background: var(--gradient-primary);
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-2xl);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    box-shadow: var(--shadow-glow);
+}
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+}
+.cta-button .arrow-icon {
+    width: 20px;
+    height: 20px;
+    transition: var(--transition-fast);
+}
+.cta-button:hover .arrow-icon {
+    transform: translateX(4px);
+}
+.hero-features {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-2xl);
+    margin-top: var(--spacing-3xl);
+    flex-wrap: wrap;
+}
+.feature {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+.feature-icon {
+    color: var(--color-primary-light);
+}
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--spacing-2xl);
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: bounce 2s infinite;
+}
+.scroll-indicator span {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--color-text-muted);
+    border-bottom: 2px solid var(--color-text-muted);
+    transform: rotate(45deg);
+    margin: var(--spacing-sm) auto 0;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+}
+/* ----- Input Section ----- */
+.input-section {
+    padding: var(--spacing-3xl) 0;
+    background: var(--gradient-dark);
+    position: relative;
+}
+.input-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+.section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+}
+.section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-md);
+}
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: var(--spacing-md);
+}
+.section-description {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    max-width: 500px;
+    margin: 0 auto;
+}
+.numerology-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    backdrop-filter: blur(10px);
+}
+.form-group {
+    margin-bottom: var(--spacing-xl);
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+.form-group.optional label {
+    color: var(--color-text-secondary);
+}
+.optional-tag {
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+.date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--spacing-sm);
+}
+.date-inputs select,
+.form-group input {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: var(--color-bg-dark);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: var(--transition-fast);
+}
+.date-inputs select:focus,
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+.date-inputs select option {
+    background: var(--color-bg-dark);
+    color: var(--color-text-primary);
+}
+.input-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-xs);
+}
+.submit-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    background: var(--gradient-primary);
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    margin-top: var(--spacing-xl);
+}
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+/* ----- Results Section ----- */
+.results-section {
+    padding: var(--spacing-3xl) 0;
+    background: var(--color-bg-medium);
+}
+.results-header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+    padding-bottom: var(--spacing-2xl);
+    border-bottom: 1px solid var(--color-border);
+}
+.results-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-md);
+}
+.results-name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: var(--spacing-sm);
+}
+.results-birthdate {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-text-secondary);
+}
+.subsection-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+    position: relative;
+}
+.subsection-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--gradient-primary);
+    margin: var(--spacing-md) auto 0;
+}
+/* ----- Core Numbers Grid ----- */
+.core-numbers-section {
+    margin-bottom: var(--spacing-3xl);
+}
+.numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+.number-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    transition: var(--transition-normal);
+    cursor: pointer;
+}
+.number-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--color-primary);
+}
+.number-card .number-value {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+.number-card .number-label {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-sm);
+}
+.number-card .number-name {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-sm);
+}
+.number-card .number-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-md);
+}
+.number-card .keyword {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: var(--radius-full);
+    color: var(--color-primary-light);
+}
+/* Special styling for master numbers */
+.number-card.master-number {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+.number-card.master-number .number-value {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+.number-card.master-number::before {
+    content: '✦ Master Number ✦';
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-sm);
+}
+/* ----- Essence Section ----- */
+.essence-section {
+    margin-bottom: var(--spacing-3xl);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.essence-content {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+}
+.essence-content p {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+}
+.essence-content p:not(:last-child) {
+    margin-bottom: var(--spacing-lg);
+}
+.essence-content strong {
+    color: var(--color-text-primary);
+}
+.essence-content .highlight-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: white;
+    margin: 0 2px;
+    vertical-align: middle;
+}
+/* ----- Destiny Matrix Visual ----- */
+.matrix-section {
+    margin-bottom: var(--spacing-3xl);
+}
+.matrix-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .matrix-container {
+        grid-template-columns: 1fr;
+    }
+}
+.matrix-visual {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+    position: relative;
+    min-height: 400px;
+}
+.matrix-point {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: var(--color-bg-dark);
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-normal);
+    z-index: 2;
+}
+.matrix-point:hover {
+    transform: scale(1.15);
+    background: var(--color-primary);
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+.matrix-point.active {
+    background: var(--color-primary);
+    color: white;
+}
+.matrix-point .point-label {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+/* Matrix point positions */
+.matrix-point.top { top: 10%; left: 50%; transform: translateX(-50%); }
+.matrix-point.top-left { top: 25%; left: 20%; }
+.matrix-point.top-right { top: 25%; right: 20%; }
+.matrix-point.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.matrix-point.left { top: 50%; left: 10%; transform: translateY(-50%); }
+.matrix-point.right { top: 50%; right: 10%; transform: translateY(-50%); }
+.matrix-point.bottom-left { bottom: 25%; left: 20%; }
+.matrix-point.bottom-right { bottom: 25%; right: 20%; }
+.matrix-point.bottom { bottom: 10%; left: 50%; transform: translateX(-50%); }
+/* Matrix lines */
+.matrix-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+.matrix-lines svg {
+    width: 100%;
+    height: 100%;
+}
+.matrix-lines line {
+    stroke: var(--color-border);
+    stroke-width: 1;
+}
+.matrix-legend {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+}
+.legend-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border-light);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.legend-item:last-child {
+    border-bottom: none;
+}
+.legend-item:hover {
+    background: rgba(139, 92, 246, 0.1);
+    margin: 0 calc(-1 * var(--spacing-md));
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+    border-radius: var(--radius-sm);
+}
+.legend-item .legend-number {
+    width: 32px;
+    height: 32px;
+    background: var(--color-bg-dark);
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+.legend-item .legend-info {
+    flex: 1;
+}
+.legend-item .legend-position {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.legend-item .legend-name {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+}
+/* ----- Chakra Section Styles ----- */
+.chakra-section {
+    margin-bottom: var(--spacing-3xl);
+}
+
+.chakra-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto var(--spacing-2xl);
+}
+
+.chakra-intro p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.chakra-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.chakra-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.chakra-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.chakra-card.chakra-7::before { background: var(--chakra-7); }
+.chakra-card.chakra-6::before { background: var(--chakra-6); }
+.chakra-card.chakra-5::before { background: var(--chakra-5); }
+.chakra-card.chakra-4::before { background: var(--chakra-4); }
+.chakra-card.chakra-3::before { background: var(--chakra-3); }
+.chakra-card.chakra-2::before { background: var(--chakra-2); }
+.chakra-card.chakra-1::before { background: var(--chakra-1); }
+
+.chakra-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.chakra-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.chakra-symbol {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+}
+
+.chakra-7 .chakra-symbol { background: var(--chakra-7); }
+.chakra-6 .chakra-symbol { background: var(--chakra-6); }
+.chakra-5 .chakra-symbol { background: var(--chakra-5); color: #333; }
+.chakra-4 .chakra-symbol { background: var(--chakra-4); color: #333; }
+.chakra-3 .chakra-symbol { background: var(--chakra-3); color: #333; }
+.chakra-2 .chakra-symbol { background: var(--chakra-2); }
+.chakra-1 .chakra-symbol { background: var(--chakra-1); }
+
+.chakra-info h4 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+}
+
+.chakra-sanskrit {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.chakra-location {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-xs);
+}
+
+.chakra-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.chakra-value-item {
+    background: var(--color-bg-dark);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+}
+
+.chakra-value-label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.chakra-value-number {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.chakra-value-arcana {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-primary-light);
+    margin-top: var(--spacing-xs);
+}
+
+.chakra-meaning {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.chakra-status {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: var(--spacing-md);
+}
+
+.chakra-status.balanced {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--color-success);
+}
+
+.chakra-status.overactive {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--color-error);
+}
+
+.chakra-status.underactive {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--color-warning);
+}
+
+/* Chakra Totals */
+.chakra-totals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-2xl);
+    padding: var(--spacing-xl);
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.chakra-total-item {
+    text-align: center;
+}
+
+.chakra-total-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+}
+
+.chakra-total-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.chakra-total-meaning {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-xs);
+}
+
+@media (max-width: 768px) {
+    .chakra-values {
+        grid-template-columns: 1fr;
+    }
+    
+    .chakra-totals {
+        grid-template-columns: 1fr;
+    }
+    
+    .chakra-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ----- Reading Tabs ----- */
+.detailed-readings {
+    margin-bottom: var(--spacing-3xl);
+}
+.reading-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+.tab-button {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.tab-button:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-light);
+}
+.tab-button.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+}
+.tab-contents {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-2xl);
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ----- Tab Content Styling ----- */
+.reading-header {
+    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 1px solid var(--color-border-light);
+}
+.reading-header h4 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-sm);
+}
+.reading-header .number-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    background: rgba(139, 92, 246, 0.2);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+}
+.reading-header .number-badge .badge-number {
+    font-weight: 700;
+    color: var(--color-primary-light);
+}
+.reading-section {
+    margin-bottom: var(--spacing-2xl);
+}
+.reading-section h5 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-primary-light);
+    margin-bottom: var(--spacing-md);
+}
+.reading-section p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+.reading-section ul {
+    list-style: none;
+}
+.reading-section li {
+    position: relative;
+    padding-left: var(--spacing-xl);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-secondary);
+}
+.reading-section li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+}
+/* Expandable sections */
+.expandable-section {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    overflow: hidden;
+}
+.expandable-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: rgba(139, 92, 246, 0.1);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.expandable-header:hover {
+    background: rgba(139, 92, 246, 0.2);
+}
+.expandable-header h5 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-text-primary);
+}
+.expandable-header .expand-icon {
+    font-size: 1.25rem;
+    transition: var(--transition-fast);
+}
+.expandable-section.open .expand-icon {
+    transform: rotate(180deg);
+}
+.expandable-content {
+    padding: 0 var(--spacing-lg);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.expandable-section.open .expandable-content {
+    padding: var(--spacing-lg);
+    max-height: 2000px;
+}
+/* ----- Reflection Section ----- */
+.reflection-section {
+    margin-bottom: var(--spacing-3xl);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.reflection-questions {
+    display: grid;
+    gap: var(--spacing-md);
+}
+.reflection-question {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+}
+.question-number {
+    width: 32px;
+    height: 32px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+.question-text {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+/* ----- Action Buttons ----- */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-2xl);
+    border-top: 1px solid var(--color-border);
+}
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+.action-button.primary {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+}
+.action-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+.action-button.secondary {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+.action-button.secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-light);
+}
+/* ----- Compatibility Section ----- */
+.compatibility-section {
+    padding: var(--spacing-3xl) 0;
+    background: var(--color-bg-dark);
+}
+.compatibility-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+}
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+.compatibility-results {
+    max-width: 800px;
+    margin: var(--spacing-2xl) auto 0;
+}
+.compatibility-score {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+}
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--gradient-card);
+    border: 4px solid var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-lg);
+}
+.score-value {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.score-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-muted);
+}
+.compatibility-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-lg);
+}
+.breakdown-item {
+    background: var(--gradient-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+}
+.breakdown-item h5 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+}
+.breakdown-bar {
+    height: 8px;
+    background: var(--color-bg-dark);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--spacing-sm);
+}
+.breakdown-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width 1s ease;
+}
+.breakdown-score {
+    font-weight: 600;
+    color: var(--color-primary-light);
+}
+/* ----- Footer ----- */
+.footer {
+    background: var(--color-bg-dark);
+    padding: var(--spacing-2xl) 0;
+    border-top: 1px solid var(--color-border);
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+.footer-brand h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-xs);
+}
+.footer-brand p {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+.footer-links {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+.footer-links a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+.footer-links a:hover {
+    color: var(--color-primary-light);
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--color-border-light);
+}
+.footer-bottom p {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+/* ----- Modal ----- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 15, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(10px);
+}
+.modal-content {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-2xl);
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+.modal-close {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.modal-close:hover {
+    color: var(--color-text-primary);
+}
+#modal-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+}
+#modal-body p {
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.7;
+}
+/* ----- Calculation Display ----- */
+.calculation-display {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    font-family: monospace;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+.calculation-display .calc-step {
+    margin-bottom: var(--spacing-xs);
+}
+.calculation-display .calc-result {
+    color: var(--color-primary-light);
+    font-weight: bold;
+    margin-top: var(--spacing-sm);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-border-light);
+}
+/* ----- Responsive Design ----- */
+@media (max-width: 768px) {
+    .hero-features {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    .numbers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .reading-tabs {
+        gap: var(--spacing-xs);
+    }
+    .tab-button {
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) var(--spacing-md);
+    }
+    .matrix-visual {
+        min-height: 300px;
+    }
+    .matrix-point {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    .matrix-point .point-label {
+        font-size: 0.55rem;
+    }
+}
+@media (max-width: 480px) {
+    .numbers-grid {
+        grid-template-columns: 1fr;
+    }
+    .date-inputs {
+        grid-template-columns: 1fr;
+    }
+    .action-buttons {
+        flex-direction: column;
+    }
+    .action-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+/* ----- Print Styles ----- */
+@media print {
+    .hero-section,
+    .input-section,
+    .compatibility-section,
+    .action-buttons,
+    .footer,
+    .reading-tabs {
+        display: none !important;
+    }
+    .results-section {
+        padding: 0;
+    }
+    .tab-content {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+    body {
+        background: white;
+        color: black;
+    }
+    .number-card,
+    .essence-content,
+    .tab-contents,
+    .reflection-question {
+        border: 1px solid #ccc;
+        background: white;
+    }
+}
+  </style>
+</head>
+<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Calculating your cosmic blueprint...</p>
+            <div class="loading-steps">
+                <span class="step active">Analyzing birth date</span>
+                <span class="step">Decoding name vibrations</span>
+                <span class="step">Mapping destiny matrix</span>
+                <span class="step">Calculating chakra energies</span>
+                <span class="step">Generating insights</span>
+            </div>
+        </div>
+    </div>
+  
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-background">
+            <div class="stars"></div>
+            <div class="constellation"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Discover Your<br><span class="highlight">Cosmic Blueprint</span></h1>
+            <p class="hero-subtitle">Unlock the secrets of your numerology profile, destiny matrix, and chakra energy system. Understand your life path, hidden talents, and soul purpose.</p>
+            <button class="cta-button" onclick="scrollToForm()">
+                <span>Begin Your Journey</span>
+                <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+            <div class="hero-features">
+                <div class="feature">
+                    <span class="feature-icon">✦</span>
+                    <span>Life Path Analysis</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✦</span>
+                    <span>Destiny Matrix</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✦</span>
+                    <span>Chakra Reading</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✦</span>
+                    <span>Soul Purpose</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+  
+    <!-- Input Form Section -->
+    <section id="input-section" class="input-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Your Information</span>
+                <h2 class="section-title">Enter Your Details</h2>
+                <p class="section-description">Your birth date and name carry unique vibrations that reveal your numerological profile and chakra energy.</p>
+            </div>
+            <form id="numerology-form" class="numerology-form">
+                <div class="form-group">
+                    <label for="birth-date">Birth Date</label>
+                    <div class="date-inputs">
+                        <select id="birth-month" required>
+                            <option value="">Month</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                        <select id="birth-day" required>
+                            <option value="">Day</option>
+                        </select>
+                        <select id="birth-year" required>
+                            <option value="">Year</option>
+                        </select>
+                    </div>
+                    <span class="input-hint">The day you entered this world holds cosmic significance</span>
+                </div>
+                <div class="form-group">
+                    <label for="full-name">Full Birth Name</label>
+                    <input type="text" id="full-name" placeholder="Enter your full name at birth" required>
+                    <span class="input-hint">As it appears on your birth certificate</span>
+                </div>
+                <div class="form-group optional">
+                    <label for="current-name">Current Name <span class="optional-tag">(Optional)</span></label>
+                    <input type="text" id="current-name" placeholder="If different from birth name">
+                    <span class="input-hint">The name you currently use, if different</span>
+                </div>
+                <button type="submit" class="submit-button">
+                    <span class="button-text">Generate My Reading</span>
+                    <span class="button-icon">→</span>
+                </button>
+            </form>
+        </div>
+    </section>
+  
+    <!-- Results Section -->
+    <section id="results-section" class="results-section hidden">
+        <div class="container">
+            <!-- Results Header -->
+            <div class="results-header">
+                <span class="results-tag">Your Numerology Reading</span>
+                <h2 class="results-name" id="user-name-display"></h2>
+                <p class="results-birthdate" id="user-birthdate-display"></p>
+                <div id="calculation-breakdown" class="calculation-display hidden"></div>
+            </div>
+  
+            <!-- Core Numbers Overview -->
+            <div class="core-numbers-section">
+                <h3 class="subsection-title">Your Core Numbers</h3>
+                <div class="numbers-grid" id="core-numbers-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+  
+            <!-- Essence Summary -->
+            <div class="essence-section">
+                <h3 class="subsection-title">Who You Are</h3>
+                <div class="essence-content" id="essence-content">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+  
+            <!-- Destiny Matrix Visual -->
+            <div class="matrix-section">
+                <h3 class="subsection-title">Your Destiny Matrix</h3>
+                <div class="matrix-container">
+                    <div class="matrix-visual" id="destiny-matrix">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <div class="matrix-legend" id="matrix-legend">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chakra Energy Section -->
+            <div class="chakra-section">
+                <h3 class="subsection-title">Your Chakra Energy Reading</h3>
+                <div class="chakra-intro">
+                    <p>Your birth date creates a unique energetic signature across your seven chakras. Each chakra is influenced by three aspects: Physical (body), Energetic (life force), and Emotional (feelings). Understanding these energies helps you identify areas of balance and growth.</p>
+                </div>
+                <div class="chakra-grid" id="chakra-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <div class="chakra-totals" id="chakra-totals">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+  
+            <!-- Detailed Readings -->
+            <div class="detailed-readings">
+                <h3 class="subsection-title">Detailed Analysis</h3>
+                <!-- Reading Navigation -->
+                <div class="reading-tabs" id="reading-tabs">
+                    <button class="tab-button active" data-tab="life-path">Life Path</button>
+                    <button class="tab-button" data-tab="destiny">Destiny</button>
+                    <button class="tab-button" data-tab="soul-urge">Soul Urge</button>
+                    <button class="tab-button" data-tab="personality">Personality</button>
+                    <button class="tab-button" data-tab="chakras">Chakras</button>
+                    <button class="tab-button" data-tab="patterns">Patterns</button>
+                    <button class="tab-button" data-tab="life-areas">Life Areas</button>
+                    <button class="tab-button" data-tab="timing">Timing</button>
+                </div>
+                <!-- Tab Contents -->
+                <div class="tab-contents">
+                    <div id="life-path-content" class="tab-content active"></div>
+                    <div id="destiny-content" class="tab-content"></div>
+                    <div id="soul-urge-content" class="tab-content"></div>
+                    <div id="personality-content" class="tab-content"></div>
+                    <div id="chakras-content" class="tab-content"></div>
+                    <div id="patterns-content" class="tab-content"></div>
+                    <div id="life-areas-content" class="tab-content"></div>
+                    <div id="timing-content" class="tab-content"></div>
+                </div>
+            </div>
+  
+            <!-- Reflection Questions -->
+            <div class="reflection-section">
+                <h3 class="subsection-title">Questions for Reflection</h3>
+                <div class="reflection-questions" id="reflection-questions">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+  
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-button secondary" onclick="toggleCalculationBreakdown()">
+                    <span>🔢</span> Show Calculation
+                </button>
+                <button class="action-button secondary" onclick="generatePDF()">
+                    <span>📄</span> Download PDF
+                </button>
+                <button class="action-button secondary" onclick="shareReading()">
+                    <span>🔗</span> Share Reading
+                </button>
+                <button class="action-button primary" onclick="startNewReading()">
+                    <span>✨</span> New Reading
+                </button>
+            </div>
+        </div>
+    </section>
+  
+    <!-- Compatibility Section (Bonus Feature) -->
+    <section id="compatibility-section" class="compatibility-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Relationship Insights</span>
+                <h2 class="section-title">Check Compatibility</h2>
+                <p class="section-description">Discover how your numbers align with someone special</p>
+            </div>
+            <form id="compatibility-form" class="compatibility-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Partner's Birth Date</label>
+                        <div class="date-inputs">
+                            <select id="partner-birth-month" required>
+                                <option value="">Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                            <select id="partner-birth-day" required>
+                                <option value="">Day</option>
+                            </select>
+                            <select id="partner-birth-year" required>
+                                <option value="">Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="partner-name">Partner's Full Name</label>
+                        <input type="text" id="partner-name" placeholder="Enter their full name" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button">
+                    <span class="button-text">Check Compatibility</span>
+                    <span class="button-icon">💕</span>
+                </button>
+            </form>
+            <div id="compatibility-results" class="compatibility-results hidden">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+  
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Cosmic Blueprint</h3>
+                    <p>Discover the numbers that shape your destiny</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" onclick="showAbout()">About Numerology</a>
+                    <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                    <a href="#" onclick="showContact()">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cosmic Blueprint. For entertainment purposes.</p>
+            </div>
+        </div>
+    </footer>
+  
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+  
+  <script>
+/**
+* NUMEROLOGY INTERPRETATIONS DATABASE
+*/
+const LIFE_PATH_DATA = {
+    1: {
+        name: "The Pioneer",
+        keywords: ["independence", "leadership", "innovation", "ambition", "originality"],
+        essence: `You are here to learn about individuality, self-reliance, and pioneering new paths. The 1 vibration makes you a natural leader and innovator, someone who forges ahead where others fear to tread. Your journey involves developing courage, asserting your will, and becoming a leader in whatever domain calls to you.`,
+        gifts: [
+            "Natural leadership ability that inspires others",
+            "Innovative thinking and original ideas",
+            "Courage and determination to pursue goals",
+            "Self-motivation and independence",
+            "Ability to initiate and start new ventures"
+        ],
+        shadows: [
+            "Ego and arrogance can alienate others",
+            "Difficulty with teamwork and collaboration",
+            "Impatience with those who move slower",
+            "Stubbornness that blocks growth",
+            "Fear of dependence leading to isolation"
+        ],
+        lifeLesson: "Learning that true strength includes vulnerability, that leadership means service to others, and that independence doesn't mean walking alone.",
+        careerPaths: ["Entrepreneur", "Executive/CEO", "Inventor", "Freelancer", "Director", "Pioneer in any field"],
+        relationshipStyle: "You need a partner who respects your independence while providing emotional depth. Learning to compromise without losing yourself is key to relationship success.",
+        healthFocus: "Head, brain, and heart. Watch for stress from carrying too much alone. Channel your energy through physical activity."
+    },
+    2: {
+        name: "The Diplomat",
+        keywords: ["cooperation", "balance", "sensitivity", "partnership", "patience"],
+        essence: `You are here to master the art of relationships, cooperation, and finding balance in all things. The 2 vibration makes you naturally attuned to others' needs and emotions. Your journey involves developing patience, diplomacy, and the sacred art of true partnership.`,
+        gifts: [
+            "Natural mediator and peacemaker abilities",
+            "Intuitive understanding of others' feelings",
+            "Patience and attention to subtle details",
+            "Supportive and nurturing presence",
+            "Ability to see multiple perspectives"
+        ],
+        shadows: [
+            "Over-sensitivity and taking things personally",
+            "Codependency and losing self in others",
+            "Indecisiveness from seeing all sides",
+            "Passive-aggressive behavior when needs aren't met",
+            "Avoiding conflict at the expense of truth"
+        ],
+        lifeLesson: "Learning to assert yourself while maintaining harmony, to be supportive without being subservient, and to trust in divine timing rather than forcing outcomes.",
+        careerPaths: ["Counselor/Therapist", "Mediator", "Diplomat", "Assistant/Support roles", "Healer", "Artist"],
+        relationshipStyle: "You thrive in committed partnership and seek deep emotional connection. Be careful not to lose your identity in relationships or attract those who take advantage of your giving nature.",
+        healthFocus: "Nervous system and emotional health. Your sensitivity requires careful energy management and strong boundaries."
+    },
+    3: {
+        name: "The Communicator",
+        keywords: ["expression", "creativity", "joy", "communication", "inspiration"],
+        essence: `You are here to express, create, and inspire joy in the world. The 3 vibration blesses you with natural creativity and communication gifts. Your journey involves finding your authentic voice, sharing your creative gifts, and spreading light through your words and works.`,
+        gifts: [
+            "Natural communication and speaking abilities",
+            "Creative and artistic talents",
+            "Optimism and enthusiasm that uplifts others",
+            "Social charm and charisma",
+            "Ability to inspire and motivate"
+        ],
+        shadows: [
+            "Scattered energy and difficulty focusing",
+            "Superficiality avoiding deeper issues",
+            "Gossip and criticism when feeling low",
+            "Moodiness when creative energy is blocked",
+            "Using humor to deflect from emotions"
+        ],
+        lifeLesson: "Learning to focus your creative energy with discipline, to express deeper truths rather than just entertain, and to find joy even in life's challenging moments.",
+        careerPaths: ["Writer/Author", "Speaker/Presenter", "Artist/Designer", "Entertainer", "Teacher", "Marketing/Communications"],
+        relationshipStyle: "You need stimulation, communication, and fun in relationships. Learn to stay present during difficult conversations rather than deflecting with humor or changing the subject.",
+        healthFocus: "Throat, voice, and respiratory system. Blocked expression can create physical symptoms. Singing, writing, and talking help release energy."
+    },
+    4: {
+        name: "The Builder",
+        keywords: ["stability", "structure", "discipline", "hard work", "foundation"],
+        essence: `You are here to build lasting structures and create order from chaos. The 4 vibration gives you incredible discipline and practical wisdom. Your journey involves developing patience, mastering your craft, and creating foundations that will endure.`,
+        gifts: [
+            "Exceptional work ethic and dedication",
+            "Organizational and planning abilities",
+            "Reliability that others depend upon",
+            "Practical problem-solving skills",
+            "Ability to create lasting structures"
+        ],
+        shadows: [
+            "Rigidity and resistance to change",
+            "Workaholism at the expense of relationships",
+            "Controlling behavior from fear of chaos",
+            "Missing big picture while focused on details",
+            "Stubbornness that blocks new possibilities"
+        ],
+        lifeLesson: "Learning to build without becoming attached to outcomes, to be disciplined without becoming rigid, and to value the process while remaining open to unexpected changes.",
+        careerPaths: ["Engineer/Architect", "Project Manager", "Accountant/Financial roles", "Construction/Building", "Operations", "Systems work"],
+        relationshipStyle: "You're loyal and committed, providing stability and security. Learn to be flexible, express emotions openly, and not treat relationships like projects to manage.",
+        healthFocus: "Bones, teeth, and structural body. Watch for stress from overwork and carrying heavy burdens. Regular movement prevents stiffness."
+    },
+    5: {
+        name: "The Freedom Seeker",
+        keywords: ["freedom", "change", "adventure", "versatility", "experience"],
+        essence: `You are here to experience life fully and embrace the adventure of existence. The 5 vibration makes you a natural explorer and change agent. Your journey involves learning through experience, embracing freedom responsibly, and helping others break free from limitations.`,
+        gifts: [
+            "Adaptability and versatility",
+            "Love of adventure and new experiences",
+            "Quick thinking and resourcefulness",
+            "Magnetic and dynamic personality",
+            "Ability to promote and inspire change"
+        ],
+        shadows: [
+            "Restlessness and inability to commit",
+            "Excess and potential for addiction",
+            "Irresponsibility from avoiding structure",
+            "Fear of being trapped or limited",
+            "Scattered energy from too many interests"
+        ],
+        lifeLesson: "Learning that true freedom comes from inner mastery rather than external escape, that commitment can be liberating, and that some limitations create the structure needed for growth.",
+        careerPaths: ["Travel/Tourism", "Sales/Marketing", "Journalist/Reporter", "Consultant", "Event Planning", "Any field with variety"],
+        relationshipStyle: "You need space, variety, and adventure in relationships. Learn that commitment doesn't mean imprisonment and that deep intimacy requires staying present rather than always seeking the next experience.",
+        healthFocus: "Nervous system, senses, and adrenals. Excess and addiction are key health challenges. Channel your energy constructively."
+    },
+    6: {
+        name: "The Nurturer",
+        keywords: ["responsibility", "love", "family", "harmony", "service"],
+        essence: `You are here to learn about unconditional love, sacred responsibility, and creating harmony. The 6 vibration makes you a natural caretaker and healer. Your journey involves learning to love without attachment, to serve without depleting yourself, and to create beauty wherever you go.`,
+        gifts: [
+            "Natural caretaking and nurturing abilities",
+            "Ability to create harmony in any environment",
+            "Strong sense of responsibility and duty",
+            "Artistic and aesthetic sensibility",
+            "Wisdom about family and relationships"
+        ],
+        shadows: [
+            "Over-responsibility and martyrdom",
+            "Controlling behavior disguised as caring",
+            "Difficulty setting healthy boundaries",
+            "Perfectionism that creates suffering",
+            "Meddling in others' lives uninvited"
+        ],
+        lifeLesson: "Learning that you cannot save everyone, that boundaries are an act of love, that receiving is as holy as giving, and that imperfect love is still beautiful love.",
+        careerPaths: ["Counselor/Therapist", "Teacher", "Healthcare", "Interior Design", "Chef/Hospitality", "Social Work"],
+        relationshipStyle: "You're deeply devoted and nurturing in relationships. Learn to choose partners who can reciprocate rather than those who need saving. Give from overflow, not depletion.",
+        healthFocus: "Heart, shoulders (carrying burdens), and immune system. Depletion from over-giving is your primary health challenge. Self-care is essential."
+    },
+    7: {
+        name: "The Seeker",
+        keywords: ["wisdom", "spirituality", "analysis", "introspection", "truth"],
+        essence: `You are here to seek truth, develop wisdom, and understand life's deeper mysteries. The 7 vibration gives you a profound mind and spiritual sensitivity. Your journey involves balancing intellect with intuition, solitude with connection, and analysis with faith.`,
+        gifts: [
+            "Powerful analytical and research abilities",
+            "Intuitive and spiritual insight",
+            "Depth of understanding and perception",
+            "Technical and scientific aptitude",
+            "Ability to see beneath surface appearances"
+        ],
+        shadows: [
+            "Isolation and withdrawal from life",
+            "Over-intellectualizing emotions",
+            "Cynicism and excessive skepticism",
+            "Difficulty with intimacy and vulnerability",
+            "Analysis paralysis preventing action"
+        ],
+        lifeLesson: "Learning to trust your intuition alongside your intellect, to share your wisdom generously, and to connect with others despite your preference for solitude.",
+        careerPaths: ["Researcher/Scientist", "Analyst", "Psychologist", "Writer (non-fiction)", "Technical Specialist", "Spiritual Teacher"],
+        relationshipStyle: "You need depth, space, and intellectual connection in relationships. Learn to be emotionally present and not retreat into your mind when feelings arise.",
+        healthFocus: "Mental health, nervous system, and skin. Watch for overthinking and isolation. Nature and meditation provide essential balance."
+    },
+    8: {
+        name: "The Powerhouse",
+        keywords: ["abundance", "power", "achievement", "karma", "manifestation"],
+        essence: `You are here to master the material world, understand power, and create abundance that serves the greater good. The 8 vibration gives you exceptional manifesting abilities and business acumen. Your journey involves learning to use power ethically and understanding that what you send out returns to you.`,
+        gifts: [
+            "Business acumen and financial intelligence",
+            "Natural leadership and executive ability",
+            "Strong manifestation and achievement drive",
+            "Resilience and ability to overcome setbacks",
+            "Vision for large-scale success"
+        ],
+        shadows: [
+            "Materialism and measuring everything by money",
+            "Workaholism at the expense of relationships",
+            "Control issues and power struggles",
+            "Ruthlessness in pursuit of goals",
+            "Karmic consequences from misused power"
+        ],
+        lifeLesson: "Learning to use power ethically, that money is a tool rather than a goal, that what you put out returns multiplied, and that vulnerability is not weakness.",
+        careerPaths: ["Executive/CEO", "Finance/Banking", "Real Estate", "Law", "Business Owner", "Any leadership role"],
+        relationshipStyle: "You need respect, mutual ambition, and shared goals in relationships. Learn to show vulnerability and not treat love like a business transaction.",
+        healthFocus: "Blood pressure, heart, and stress-related conditions. Work-life balance is crucial. Your body keeps score of overwork."
+    },
+    9: {
+        name: "The Humanitarian",
+        keywords: ["completion", "wisdom", "humanitarianism", "release", "universality"],
+        essence: `You are here to complete cycles, serve humanity, and embody universal love. The 9 vibration makes you an old soul with broad perspective and deep wisdom. Your journey involves learning to let go gracefully, serve selflessly, and transcend purely personal concerns.`,
+        gifts: [
+            "Broad humanitarian vision and compassion",
+            "Wisdom gained through many experiences",
+            "Artistic and creative talents",
+            "Charisma and magnetic presence",
+            "Ability to inspire transformation in others"
+        ],
+        shadows: [
+            "Difficulty letting go of the past",
+            "Scattered interests lacking focus",
+            "Emotional unavailability despite empathy",
+            "Martyrdom and self-sacrifice",
+            "Living in memories rather than present"
+        ],
+        lifeLesson: "Learning to release what no longer serves, to love without grasping, to complete karma gracefully, and to serve from fullness rather than depletion.",
+        careerPaths: ["Non-profit/Humanitarian work", "Artist/Creative", "Healer/Therapist", "Teacher", "Philanthropist", "Global work"],
+        relationshipStyle: "You love broadly and deeply but may struggle with personal intimacy. Learn to be present with one person rather than always focused on helping humanity.",
+        healthFocus: "Immune system and letting go processes. Holding onto what should be released creates stagnation and illness."
+    },
+    11: {
+        name: "The Illuminator",
+        keywords: ["inspiration", "intuition", "illumination", "visionary", "channel"],
+        essence: `You carry master number energy, here to inspire and illuminate the world. The 11 vibration gives you access to higher inspiration and profound intuitive abilities. Your journey involves developing your gifts while staying grounded, and delivering your inspired messages without burning out.`,
+        gifts: [
+            "Profound intuition bordering on psychic ability",
+            "Inspirational presence that uplifts others",
+            "Visionary thinking and perception",
+            "Channel for higher wisdom and guidance",
+            "Healing presence and energy"
+        ],
+        shadows: [
+            "Nervous tension and anxiety from sensitivity",
+            "Self-doubt despite obvious gifts",
+            "Escapism when intensity overwhelms",
+            "Difficulty with practical, mundane matters",
+            "Sensitivity overload in chaotic environments"
+        ],
+        lifeLesson: "Learning to trust and ground your intuition, to handle the intensity of master number energy responsibly, and to deliver your messages while maintaining your wellbeing.",
+        careerPaths: ["Spiritual Teacher", "Inspirational Speaker", "Healer/Intuitive", "Artist/Musician", "Counselor", "Visionary Leader"],
+        relationshipStyle: "You need depth, spiritual connection, and understanding of your sensitivity. Learn to stay present in relationships rather than escaping into vision or imagination.",
+        healthFocus: "Nervous system is paramount. Requires careful management of stimulation, rest, and grounding practices. Anxiety is a signal to slow down.",
+        masterNumberNote: "When not fully expressing 11 energy, you may default to 2 energy. The challenge is integrating the higher frequency without being overwhelmed."
+    },
+    22: {
+        name: "The Master Builder",
+        keywords: ["manifestation", "large-scale achievement", "practical visionary", "legacy"],
+        essence: `You carry the most powerful master number, here to build something of lasting significance for humanity. The 22 vibration combines visionary dreams with practical ability to manifest them. Your journey involves bringing grand visions into concrete reality.`,
+        gifts: [
+            "Ability to manifest visions on a large scale",
+            "Practical idealism that achieves results",
+            "Natural leadership of major endeavors",
+            "Combines intuition with practicality",
+            "Legacy building and lasting impact"
+        ],
+        shadows: [
+            "Overwhelm from the weight of your potential",
+            "Extreme workaholism",
+            "Impatience with those who can't see the vision",
+            "Burnout from trying to do too much",
+            "Feeling like a failure despite achievements"
+        ],
+        lifeLesson: "Learning to build step by step rather than all at once, to delegate and collaborate, to accept that not every vision will manifest, and to rest despite the drive to achieve.",
+        careerPaths: ["Entrepreneur (large scale)", "Architect", "Political Leader", "Organization Builder", "Philanthropist", "Major project leadership"],
+        relationshipStyle: "You need a partner who supports your vision and can handle being with someone devoted to larger purpose. Learn to be present with loved ones despite your big-picture focus.",
+        healthFocus: "Adrenals, heart, and entire system under pressure. Rest must be built into your plan or you risk collapse. You cannot build empires from an empty cup.",
+        masterNumberNote: "When not living up to 22 potential, you may default to 4 energy. True 22 expression is rare—most operate at 4 with occasional 22 breakthrough moments."
+    },
+    33: {
+        name: "The Master Teacher",
+        keywords: ["compassionate service", "healing", "teaching", "selfless love"],
+        essence: `You carry the rarest master number, here to heal and teach through embodying unconditional love. The 33 vibration represents the highest form of loving service. Your journey involves selfless giving while maintaining your own light.`,
+        gifts: [
+            "Profound healing presence",
+            "Teaching through example and being",
+            "Capacity for unconditional love",
+            "Deep spiritual devotion",
+            "Inspiring transformation in others"
+        ],
+        shadows: [
+            "Extreme martyrdom and self-neglect",
+            "Complete neglect of personal needs",
+            "Impossible standards for self",
+            "Struggling to live up to the energy",
+            "Perpetual inadequacy feelings"
+        ],
+        lifeLesson: "Learning that you help others best by first helping yourself, that boundaries are loving, and that you don't have to be perfect to teach and heal effectively.",
+        careerPaths: ["Healer", "Spiritual Teacher", "Humanitarian Leader", "Counselor", "Artist with a healing message", "Devoted service roles"],
+        relationshipStyle: "You love universally and may struggle with personal intimacy. Learn to receive love as fully as you give it, allowing others to care for you.",
+        healthFocus: "Your entire system requires conscious care. The 33 burns bright and can burn out quickly without intentional self-nurturing.",
+        masterNumberNote: "Most people with 33 in their chart operate at the 6 level with moments of 33 expression. True 33 energy is exceedingly rare and demanding."
+    }
+};
+
+/**
+ * CHAKRA DATA
+ */
+const CHAKRA_DATA = {
+    1: {
+        name: "Root Chakra",
+        sanskrit: "Muladhara",
+        meaning: "Foundation & Security",
+        location: "Base of spine",
+        color: "#ff0000",
+        element: "Earth",
+        themes: ["survival", "security", "grounding", "stability", "physical health", "basic needs"],
+        balanced: "You feel secure, grounded, and stable. You have a healthy relationship with money, home, and physical body.",
+        overactive: "You may be overly materialistic, greedy, or resistant to change. Fear and anxiety about survival dominate.",
+        underactive: "You feel ungrounded, fearful, and insecure. Issues with money, health, or basic needs may arise."
+    },
+    2: {
+        name: "Sacral Chakra",
+        sanskrit: "Svadhisthana",
+        meaning: "Creativity & Emotions",
+        location: "Lower abdomen",
+        color: "#ff7f00",
+        element: "Water",
+        themes: ["creativity", "sexuality", "emotions", "pleasure", "relationships", "passion"],
+        balanced: "Your creativity flows freely, emotions are balanced, and you enjoy healthy relationships and pleasures.",
+        overactive: "You may be overly emotional, addictive, or manipulative. Excessive attachment to pleasure.",
+        underactive: "You feel creatively blocked, emotionally numb, or disconnected from pleasure and joy."
+    },
+    3: {
+        name: "Solar Plexus Chakra",
+        sanskrit: "Manipura",
+        meaning: "Personal Power",
+        location: "Upper abdomen",
+        color: "#ffff00",
+        element: "Fire",
+        themes: ["willpower", "confidence", "self-esteem", "personal power", "ambition", "action"],
+        balanced: "You feel confident, empowered, and in control of your life. You take action aligned with your purpose.",
+        overactive: "You may be dominating, aggressive, or overly competitive. Power struggles are common.",
+        underactive: "You feel powerless, lack confidence, and struggle with decision-making and self-worth."
+    },
+    4: {
+        name: "Heart Chakra",
+        sanskrit: "Anahata",
+        meaning: "Love & Compassion",
+        location: "Center of chest",
+        color: "#00ff00",
+        element: "Air",
+        themes: ["love", "compassion", "forgiveness", "acceptance", "connection", "healing"],
+        balanced: "You give and receive love freely, feel compassionate, and maintain healthy relationships.",
+        overactive: "You may be codependent, jealous, or sacrifice yourself for others. Boundaries are weak.",
+        underactive: "You feel disconnected, lonely, or unable to forgive. Fear of intimacy prevails."
+    },
+    5: {
+        name: "Throat Chakra",
+        sanskrit: "Vishuddha",
+        meaning: "Expression & Truth",
+        location: "Throat",
+        color: "#00bfff",
+        element: "Ether/Sound",
+        themes: ["communication", "self-expression", "truth", "authenticity", "listening", "creativity"],
+        balanced: "You communicate clearly, speak your truth, and listen deeply. Creative expression flows.",
+        overactive: "You may talk excessively, dominate conversations, or be overly critical and judgmental.",
+        underactive: "You have difficulty expressing yourself, fear speaking up, or feel unheard."
+    },
+    6: {
+        name: "Third Eye Chakra",
+        sanskrit: "Ajna",
+        meaning: "Intuition & Insight",
+        location: "Between eyebrows",
+        color: "#4b0082",
+        element: "Light",
+        themes: ["intuition", "wisdom", "imagination", "insight", "vision", "psychic abilities"],
+        balanced: "You trust your intuition, have clear insight, and can see the bigger picture of life.",
+        overactive: "You may be disconnected from reality, overly intellectual, or lost in fantasy.",
+        underactive: "You lack clarity, don't trust your intuition, and feel mentally foggy or confused."
+    },
+    7: {
+        name: "Crown Chakra",
+        sanskrit: "Sahasrara",
+        meaning: "Spiritual Connection",
+        location: "Top of head",
+        color: "#9400d3",
+        element: "Cosmic Energy",
+        themes: ["spirituality", "enlightenment", "consciousness", "divine connection", "unity", "transcendence"],
+        balanced: "You feel connected to something greater, experience spiritual awareness, and live with purpose.",
+        overactive: "You may be spiritually obsessed, disconnected from physical reality, or feel superior.",
+        underactive: "You feel spiritually disconnected, lack purpose, or are overly materialistic."
+    }
+};
+
+/**
+ * TAROT/ARCANA DATA FOR CHAKRA INTERPRETATIONS
+ */
+const ARCANA_DATA = {
+    1: {
+        name: "The Magician",
+        keywords: ["manifestation", "willpower", "skill", "concentration"],
+        positive: "Power to manifest desires, having all tools needed, skill and competence, channel between spiritual and material, focused intention creates reality.",
+        negative: "Manipulation, trickery, scattered energy, unused potential, talking without doing.",
+        chakraInfluence: "Brings focused willpower and manifestation ability to this energy center."
+    },
+    2: {
+        name: "The High Priestess",
+        keywords: ["intuition", "mystery", "inner knowing", "receptivity"],
+        positive: "Deep intuition and inner knowing, access to hidden wisdom, receptive wisdom, trust in the unconscious, mystery and depth.",
+        negative: "Secrets, blocked intuition, manipulation through hidden knowledge, disconnection from inner voice.",
+        chakraInfluence: "Enhances intuitive and receptive qualities of this energy center."
+    },
+    3: {
+        name: "The Empress",
+        keywords: ["abundance", "creativity", "nurturing", "fertility"],
+        positive: "Creative abundance flowing freely, nurturing energy, fertility in all forms, beauty creation, sensual pleasure and enjoyment.",
+        negative: "Creative blocks, smothering others, over-indulgence, neglecting self-care.",
+        chakraInfluence: "Brings abundant creative and nurturing energy to this center."
+    },
+    4: {
+        name: "The Emperor",
+        keywords: ["authority", "structure", "father", "leadership"],
+        positive: "Strong leadership creating order, protective authority, building empires, strategic thinking and planning.",
+        negative: "Tyranny, over-control, rigidity, emotional coldness, domination.",
+        chakraInfluence: "Brings structure, authority, and grounded leadership to this energy."
+    },
+    5: {
+        name: "The Hierophant",
+        keywords: ["tradition", "spiritual wisdom", "teaching", "institutions"],
+        positive: "Spiritual teacher bridging divine and human, learning from tradition, meaningful ritual and practice.",
+        negative: "Blind conformity, dogma, restriction, outdated beliefs limiting growth.",
+        chakraInfluence: "Brings traditional wisdom and spiritual teaching to this center."
+    },
+    6: {
+        name: "The Lovers",
+        keywords: ["love", "choice", "union", "values alignment"],
+        positive: "Sacred love and union, meaningful choice, harmony between opposites, values-based decisions, heart-centered path.",
+        negative: "Poor choices, disharmony, values conflicts, relationship struggles, indecision.",
+        chakraInfluence: "Brings love, choice, and harmonious union energy to this center."
+    },
+    7: {
+        name: "The Chariot",
+        keywords: ["willpower", "victory", "determination", "control"],
+        positive: "Victory through will, overcoming obstacles, directed movement toward goals, harnessing opposing forces.",
+        negative: "Aggression, lack of direction, opposing forces winning, forcing outcomes.",
+        chakraInfluence: "Brings determined willpower and victory energy to this center."
+    },
+    8: {
+        name: "Strength",
+        keywords: ["courage", "patience", "inner strength", "compassion"],
+        positive: "Gentle strength that endures, courage through love not force, taming inner impulses, patience and compassion as power.",
+        negative: "Self-doubt, weakness, giving in to base impulses, false bravado.",
+        chakraInfluence: "Brings gentle courage and inner strength to this energy center."
+    },
+    9: {
+        name: "The Hermit",
+        keywords: ["wisdom", "introspection", "guidance", "solitude"],
+        positive: "Inner wisdom gained through experience, spiritual seeking, guiding light for others, productive solitude, old soul energy.",
+        negative: "Isolation, withdrawal from life, loneliness, hoarding wisdom rather than sharing.",
+        chakraInfluence: "Brings introspective wisdom and inner guidance to this center."
+    },
+    10: {
+        name: "Wheel of Fortune",
+        keywords: ["cycles", "fate", "change", "karma", "destiny"],
+        positive: "Understanding life's cycles, acceptance of change, good fortune, karmic rewards, destiny unfolding as it should.",
+        negative: "Bad luck, resisting necessary change, karmic debt, stuck in repeating patterns.",
+        chakraInfluence: "Brings cyclical wisdom and acceptance of change to this energy."
+    },
+    11: {
+        name: "Justice",
+        keywords: ["fairness", "truth", "cause and effect", "balance"],
+        positive: "Fairness and truth prevailing, understanding cause and effect, balanced judgment, karmic law in action.",
+        negative: "Injustice experienced, dishonesty, imbalance, harsh judgment of self or others.",
+        chakraInfluence: "Brings fairness, truth, and balanced judgment to this center."
+    },
+    12: {
+        name: "The Hanged Man",
+        keywords: ["suspension", "letting go", "new perspective", "sacrifice"],
+        positive: "Willing surrender to what is, new perspectives gained through pause, sacrifice for higher good, enlightened waiting.",
+        negative: "Stagnation, unnecessary suffering, resistance to necessary change, feeling stuck.",
+        chakraInfluence: "Brings surrender, patience, and new perspectives to this energy."
+    },
+    13: {
+        name: "Death",
+        keywords: ["transformation", "endings", "release", "rebirth"],
+        positive: "Profound transformation and rebirth, necessary endings that clear the way, releasing what no longer serves.",
+        negative: "Fear of change, stagnation, refusing to let go, depression from resistance.",
+        chakraInfluence: "Brings transformative release and rebirth energy to this center."
+    },
+    14: {
+        name: "Temperance",
+        keywords: ["balance", "moderation", "patience", "integration"],
+        positive: "Divine balance in all things, patient blending of opposites, moderation, angelic guidance, healing integration.",
+        negative: "Imbalance, excess, impatience, poor integration of life aspects.",
+        chakraInfluence: "Brings balanced, moderate, healing energy to this center."
+    },
+    15: {
+        name: "The Devil",
+        keywords: ["bondage", "shadow", "materialism", "attachment"],
+        positive: "Shadow integration, understanding bonds and attachments, healthy relationship with material world and pleasure.",
+        negative: "Addiction, unhealthy attachment, bondage to material things, shadow possession.",
+        chakraInfluence: "Brings awareness of attachments and shadow work to this energy."
+    },
+    16: {
+        name: "The Tower",
+        keywords: ["upheaval", "sudden change", "revelation", "liberation"],
+        positive: "Liberating destruction of false structures, necessary upheaval, truth revelation, breaking free from limitations.",
+        negative: "Crisis, destruction, chaos, resistance making things worse than necessary.",
+        chakraInfluence: "Brings breakthrough and liberation energy—sometimes sudden—to this center."
+    },
+    17: {
+        name: "The Star",
+        keywords: ["hope", "inspiration", "healing", "guidance"],
+        positive: "Hope and faith renewed, healing light pouring forth, inspiration, connection to higher guidance, wishes fulfilled.",
+        negative: "Hopelessness, disconnection from guidance, unfulfilled wishes, despair.",
+        chakraInfluence: "Brings hope, healing, and inspirational energy to this center."
+    },
+    18: {
+        name: "The Moon",
+        keywords: ["illusion", "intuition", "subconscious", "dreams"],
+        positive: "Deep intuition and psychic ability, dream wisdom, navigating uncertainty, subconscious power accessed.",
+        negative: "Illusion, deception, fear overwhelming, confusion, lost in shadow.",
+        chakraInfluence: "Brings deep intuition but also potential illusion to this energy."
+    },
+    19: {
+        name: "The Sun",
+        keywords: ["success", "joy", "vitality", "clarity", "abundance"],
+        positive: "Success and achievement, joy and vitality, clarity after confusion, inner child alive, abundant positive energy.",
+        negative: "Dimmed light, temporary setbacks, excessive positivity avoiding shadow work.",
+        chakraInfluence: "Brings radiant joy, success, and vital energy to this center."
+    },
+    20: {
+        name: "Judgement",
+        keywords: ["resurrection", "calling", "evaluation", "rebirth"],
+        positive: "Answering higher calling, resurrection and renewal of life, honest evaluation leading to rebirth.",
+        negative: "Harsh self-judgment, not hearing the call, stagnation after evaluation.",
+        chakraInfluence: "Brings awakening, calling, and rebirth energy to this center."
+    },
+    21: {
+        name: "The World",
+        keywords: ["completion", "integration", "accomplishment", "wholeness"],
+        positive: "Completion and wholeness achieved, successful ending of major cycle, integration of all aspects, world travel and expansion.",
+        negative: "Incompletion, short-cutting the process, avoidance of final steps.",
+        chakraInfluence: "Brings completion, integration, and wholeness to this energy center."
+    },
+    22: {
+        name: "The Fool",
+        keywords: ["beginnings", "innocence", "leap of faith", "freedom"],
+        positive: "New beginnings with unlimited potential, innocent trust in life, leap of faith into unknown, freedom and spontaneity.",
+        negative: "Foolishness, naivety, recklessness, fear of beginning preventing starts.",
+        chakraInfluence: "Brings fresh beginnings and innocent trust to this energy center."
+    }
+};
+  
+const PERSONAL_YEAR_DATA = {
+    1: {
+        theme: "New Beginnings & Independence",
+        overview: "This is a powerful year of new beginnings. Seeds planted now will grow for the next nine years. Take initiative, start new projects, and assert your independence. Focus on yourself and your individual goals.",
+        opportunities: ["Starting new ventures", "Independence", "Leadership roles", "Self-improvement", "Fresh starts"],
+        challenges: ["Impatience", "Going it alone too much", "Ego conflicts"],
+        advice: "Be bold but not reckless. Plant seeds carefully as they'll grow for years. Assert yourself while remaining open to guidance."
+    },
+    2: {
+        theme: "Patience & Partnership",
+        overview: "This is a year of patience, cooperation, and relationships. Things may move slowly, but partnerships take center stage. Practice diplomacy, pay attention to details, and trust in divine timing.",
+        opportunities: ["Deepening relationships", "Collaboration", "Diplomacy", "Patience development", "Behind-scenes work"],
+        challenges: ["Impatience", "Over-sensitivity", "Waiting", "Codependency"],
+        advice: "Don't force outcomes. Focus on relationships and cooperation. What you nurture now will bloom later. Trust the process."
+    },
+    3: {
+        theme: "Creativity & Self-Expression",
+        overview: "This is a year of creativity, self-expression, and social expansion. Express yourself, create, connect, and enjoy life. Social opportunities abound, but watch for scattered energy.",
+        opportunities: ["Creative projects", "Social networking", "Self-expression", "Joy and fun", "Communication"],
+        challenges: ["Scattered energy", "Superficiality", "Overextension"],
+        advice: "Express your creativity but maintain focus. Enjoy social connections while completing what you start. Let your voice be heard."
+    },
+    4: {
+        theme: "Building & Foundation",
+        overview: "This is a year of hard work and building solid foundations. Put in the effort now to create lasting structures. Organization, discipline, and practical matters require attention.",
+        opportunities: ["Building foundations", "Career advancement", "Organization", "Discipline", "Practical achievement"],
+        challenges: ["Frustration", "Feeling limited", "Overwork", "Rigidity"],
+        advice: "Work hard but pace yourself. Build slowly and solidly. What you construct now must last. Don't cut corners."
+    },
+    5: {
+        theme: "Change & Freedom",
+        overview: "This is a year of change, freedom, and unexpected developments. Expect the unexpected. Travel, new experiences, and breaking free from restrictions are favored.",
+        opportunities: ["Travel", "New experiences", "Freedom", "Change", "Adventure"],
+        challenges: ["Instability", "Restlessness", "Recklessness", "Scattered focus"],
+        advice: "Embrace change but don't be reckless. Expand your horizons while maintaining some stability. Freedom comes with responsibility."
+    },
+    6: {
+        theme: "Love & Responsibility",
+        overview: "This is a year focused on love, family, and responsibility. Home and relationship matters take priority. Service to others is emphasized, but balance giving with self-care.",
+        opportunities: ["Marriage/commitment", "Family", "Home improvement", "Service", "Healing relationships"],
+        challenges: ["Over-responsibility", "Family obligations", "Perfectionism", "Self-sacrifice"],
+        advice: "Give from overflow, not depletion. Accept responsibility lovingly but set boundaries. Create harmony without losing yourself."
+    },
+    7: {
+        theme: "Reflection & Inner Work",
+        overview: "This is a year of inner work, reflection, and spiritual development. Slow down, go within, study, and connect with your spiritual side. Solitude can be productive.",
+        opportunities: ["Spiritual growth", "Study and learning", "Rest and reflection", "Intuition development", "Solitude"],
+        challenges: ["Isolation", "Over-analysis", "Loneliness", "Doubt"],
+        advice: "Honor your need for solitude without isolating completely. Study what calls you. Trust your intuition. Rest is productive now."
+    },
+    8: {
+        theme: "Power & Achievement",
+        overview: "This is a year of power, achievement, and material manifestation. Business and financial matters are favored. Step into your authority. What you put out returns—act ethically.",
+        opportunities: ["Financial growth", "Business success", "Leadership", "Material achievement", "Recognition"],
+        challenges: ["Power struggles", "Materialism", "Overwork", "Karma returning"],
+        advice: "Step into your power ethically. Financial opportunities abound if you act with integrity. What you send out returns multiplied."
+    },
+    9: {
+        theme: "Completion & Release",
+        overview: "This is a year of completion, release, and preparation for a new cycle. End what no longer serves you. Clear space for the new beginning coming next year.",
+        opportunities: ["Completion", "Release", "Humanitarian service", "Transformation", "Letting go"],
+        challenges: ["Loss", "Endings", "Emotional processing", "Uncertainty"],
+        advice: "Let go gracefully. Complete unfinished business. Don't start major new things—finish old things. Serve others. Prepare for rebirth."
+    }
+};
+  
+// Compatibility matrix (scores from 0-100)
+const COMPATIBILITY_MATRIX = {
+    1: {1: 60, 2: 50, 3: 85, 4: 45, 5: 90, 6: 70, 7: 65, 8: 55, 9: 75, 11: 60, 22: 55, 33: 70},
+    2: {1: 50, 2: 70, 3: 80, 4: 85, 5: 40, 6: 90, 7: 75, 8: 80, 9: 70, 11: 95, 22: 90, 33: 90},
+    3: {1: 85, 2: 80, 3: 70, 4: 35, 5: 95, 6: 85, 7: 50, 8: 60, 9: 80, 11: 75, 22: 50, 33: 85},
+    4: {1: 45, 2: 85, 3: 35, 4: 65, 5: 30, 6: 80, 7: 70, 8: 90, 9: 55, 11: 70, 22: 95, 33: 80},
+    5: {1: 90, 2: 40, 3: 95, 4: 30, 5: 70, 6: 45, 7: 85, 8: 50, 9: 75, 11: 55, 22: 40, 33: 55},
+    6: {1: 70, 2: 90, 3: 85, 4: 80, 5: 45, 6: 75, 7: 60, 8: 75, 9: 90, 11: 85, 22: 85, 33: 95},
+    7: {1: 65, 2: 75, 3: 50, 4: 70, 5: 85, 6: 60, 7: 70, 8: 45, 9: 80, 11: 90, 22: 75, 33: 70},
+    8: {1: 55, 2: 80, 3: 60, 4: 90, 5: 50, 6: 75, 7: 45, 8: 65, 9: 60, 11: 65, 22: 90, 33: 75},
+    9: {1: 75, 2: 70, 3: 80, 4: 55, 5: 75, 6: 90, 7: 80, 8: 60, 9: 65, 11: 85, 22: 70, 33: 90},
+    11: {1: 60, 2: 95, 3: 75, 4: 70, 5: 55, 6: 85, 7: 90, 8: 65, 9: 85, 11: 80, 22: 85, 33: 90},
+    22: {1: 55, 2: 90, 3: 50, 4: 95, 5: 40, 6: 85, 7: 75, 8: 90, 9: 70, 11: 85, 22: 75, 33: 85},
+    33: {1: 70, 2: 90, 3: 85, 4: 80, 5: 55, 6: 95, 7: 70, 8: 75, 9: 90, 11: 90, 22: 85, 33: 80}
+};
+  
+/**
+* NUMEROLOGY CALCULATOR
+*/
+const NumerologyCalculator = {
+    letterValues: {
+        'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7, 'H': 8, 'I': 9,
+        'J': 1, 'K': 2, 'L': 3, 'M': 4, 'N': 5, 'O': 6, 'P': 7, 'Q': 8, 'R': 9,
+        'S': 1, 'T': 2, 'U': 3, 'V': 4, 'W': 5, 'X': 6, 'Y': 7, 'Z': 8
+    },
+    vowels: ['A', 'E', 'I', 'O', 'U'],
+  
+    reduceNumber(num, preserveMaster = true) {
+        if (typeof num === 'string') {
+            num = parseInt(num, 10);
+        }
+        while (num > 9) {
+            if (preserveMaster && (num === 11 || num === 22 || num === 33)) {
+                return num;
+            }
+            let sum = 0;
+            const digits = num.toString().split('');
+            for (const digit of digits) {
+                sum += parseInt(digit, 10);
+            }
+            num = sum;
+        }
+        return num;
+    },
+
+    reduceToArcana(num) {
+        while (num > 22) {
+            let sum = 0;
+            const digits = num.toString().split('');
+            for (const digit of digits) {
+                sum += parseInt(digit, 10);
+            }
+            num = sum;
+        }
+        if (num === 0) num = 22;
+        return num;
+    },
+  
+    calculateLifePath(month, day, year) {
+        const monthStr = month.toString();
+        const dayStr = day.toString();
+        const yearStr = year.toString();
+        const fullDate = monthStr + dayStr + yearStr;
+        let total = 0;
+        const steps = [];
+        for (const digit of fullDate) {
+            total += parseInt(digit, 10);
+        }
+        steps.push({
+            description: `Add all digits: ${fullDate.split('').join(' + ')} = ${total}`,
+            result: total
+        });
+        if (total === 11 || total === 22 || total === 33) {
+            steps.push({
+                description: `${total} is a Master Number - do not reduce!`,
+                result: total
+            });
+            return { number: total, steps: steps };
+        }
+        let current = total;
+        while (current > 9) {
+            if (current === 11 || current === 22 || current === 33) {
+                steps.push({
+                    description: `${current} is a Master Number - do not reduce!`,
+                    result: current
+                });
+                return { number: current, steps: steps };
+            }
+            const digits = current.toString().split('');
+            const nextSum = digits.reduce((sum, d) => sum + parseInt(d, 10), 0);
+            steps.push({
+                description: `Reduce ${current}: ${digits.join(' + ')} = ${nextSum}`,
+                result: nextSum
+            });
+            current = nextSum;
+        }
+        return { number: current, steps: steps };
+    },
+  
+    calculateDestiny(fullName) {
+        const cleanName = fullName.toUpperCase().replace(/[^A-Z]/g, '');
+        let total = 0;
+        for (const letter of cleanName) {
+            total += this.letterValues[letter] || 0;
+        }
+        return this.reduceNumber(total, true);
+    },
+  
+    calculateSoulUrge(fullName) {
+        const cleanName = fullName.toUpperCase().replace(/[^A-Z]/g, '');
+        let total = 0;
+        for (const letter of cleanName) {
+            if (this.vowels.includes(letter)) {
+                total += this.letterValues[letter] || 0;
+            }
+        }
+        return this.reduceNumber(total, true);
+    },
+  
+    calculatePersonality(fullName) {
+        const cleanName = fullName.toUpperCase().replace(/[^A-Z]/g, '');
+        let total = 0;
+        for (const letter of cleanName) {
+            if (!this.vowels.includes(letter)) {
+                total += this.letterValues[letter] || 0;
+            }
+        }
+        return this.reduceNumber(total, true);
+    },
+  
+    calculateBirthday(day) {
+        return {
+            raw: day,
+            reduced: this.reduceNumber(day, true)
+        };
+    },
+  
+    calculateMaturity(lifePath, destiny) {
+        const total = lifePath + destiny;
+        return this.reduceNumber(total, true);
+    },
+  
+    calculateChallenges(month, day, year) {
+        const m = this.reduceNumber(month, false);
+        const d = this.reduceNumber(day, false);
+        const y = this.reduceNumber(year, false);
+        const first = Math.abs(m - d);
+        const second = Math.abs(d - y);
+        const third = Math.abs(first - second);
+        const fourth = Math.abs(m - y);
+        return [first, second, third, fourth];
+    },
+  
+    calculatePinnacles(month, day, year, lifePath) {
+        const m = this.reduceNumber(month, false);
+        const d = this.reduceNumber(day, false);
+        const y = this.reduceNumber(year, false);
+        const firstEnd = 36 - lifePath;
+        const secondEnd = firstEnd + 9;
+        const thirdEnd = secondEnd + 9;
+        return [
+            {
+                number: this.reduceNumber(m + d, true),
+                ageRange: `Birth to ${firstEnd}`
+            },
+            {
+                number: this.reduceNumber(d + y, true),
+                ageRange: `${firstEnd} to ${secondEnd}`
+            },
+            {
+                number: this.reduceNumber(this.reduceNumber(m + d, true) + this.reduceNumber(d + y, true), true),
+                ageRange: `${secondEnd} to ${thirdEnd}`
+            },
+            {
+                number: this.reduceNumber(m + y, true),
+                ageRange: `${thirdEnd}+`
+            }
+        ];
+    },
+  
+    calculatePersonalYear(month, day, currentYear) {
+        const yearSum = this.reduceNumber(currentYear, false);
+        const total = month + day + yearSum;
+        return this.reduceNumber(total, false);
+    },
+  
+    calculateDestinyMatrix(month, day, year) {
+        const yearSum = this.reduceNumber(year, false);
+        return {
+            coreSelf: this.reduceToArcana(day),
+            lifePurpose: this.reduceToArcana(month + day + yearSum),
+            talents: this.reduceToArcana(month + day),
+            karma: this.reduceToArcana(day),
+            relationships: this.reduceToArcana(day + month),
+            money: this.reduceToArcana(yearSum),
+            family: this.reduceToArcana(month + yearSum),
+            career: this.reduceToArcana(day + yearSum),
+            spiritual: this.reduceToArcana(month + day + yearSum),
+            comfortZone: this.reduceToArcana(Math.abs(month - day)),
+            growthPoint: this.reduceToArcana(month + day + day)
+        };
+    },
+
+    /**
+     * CHAKRA CALCULATION
+     * Based on the Destiny Matrix system, each chakra has 3 aspects:
+     * - Physics (body/physical)
+     * - Energy (life force/vitality)
+     * - Emotions (feelings/psychological)
+     */
+    calculateChakras(month, day, year) {
+        // Core values from birth date
+        const A = this.reduceToArcana(day); // Day of birth
+        const B = this.reduceToArcana(month); // Month
+        const C = this.reduceToArcana(year); // Year reduced
+        const D = this.reduceToArcana(A + B + C); // Life path arcana
+        
+        // Additional calculated points
+        const E1 = this.reduceToArcana(A + B); // Top-left
+        const E2 = this.reduceToArcana(B + C); // Top-right
+        const E3 = this.reduceToArcana(C + D); // Bottom-right
+        const E4 = this.reduceToArcana(D + A); // Bottom-left
+        const CENTER = this.reduceToArcana(A + B + C + D); // Center
+        
+        // Inner points
+        const I1 = this.reduceToArcana(A + E1);
+        const I2 = this.reduceToArcana(B + E2);
+        const I3 = this.reduceToArcana(C + E3);
+        const I4 = this.reduceToArcana(D + E4);
+        
+        // Calculate chakra values
+        // Chakra 7 (Crown) - Spiritual connection
+        const chakra7Physics = this.reduceToArcana(B);
+        const chakra7Energy = this.reduceToArcana(E1);
+        const chakra7Emotions = this.reduceToArcana(B + E1);
+        
+        // Chakra 6 (Third Eye) - Intuition
+        const chakra6Physics = this.reduceToArcana(E2);
+        const chakra6Energy = this.reduceToArcana(C);
+        const chakra6Emotions = this.reduceToArcana(E2 + C);
+        
+        // Chakra 5 (Throat) - Expression
+        const chakra5Physics = this.reduceToArcana(I1);
+        const chakra5Energy = this.reduceToArcana(I2);
+        const chakra5Emotions = this.reduceToArcana(I1 + I2);
+        
+        // Chakra 4 (Heart) - Love
+        const chakra4Physics = this.reduceToArcana(CENTER);
+        const chakra4Energy = this.reduceToArcana(A + C);
+        const chakra4Emotions = this.reduceToArcana(B + D);
+        
+        // Chakra 3 (Solar Plexus) - Power
+        const chakra3Physics = this.reduceToArcana(I4);
+        const chakra3Energy = this.reduceToArcana(I3);
+        const chakra3Emotions = this.reduceToArcana(I3 + I4);
+        
+        // Chakra 2 (Sacral) - Creativity
+        const chakra2Physics = this.reduceToArcana(E4);
+        const chakra2Energy = this.reduceToArcana(D);
+        const chakra2Emotions = this.reduceToArcana(E4 + D);
+        
+        // Chakra 1 (Root) - Foundation
+        const chakra1Physics = this.reduceToArcana(A);
+        const chakra1Energy = this.reduceToArcana(E3);
+        const chakra1Emotions = this.reduceToArcana(A + E3);
+        
+        return {
+            7: {
+                number: 7,
+                ...CHAKRA_DATA[7],
+                physics: chakra7Physics,
+                energy: chakra7Energy,
+                emotions: chakra7Emotions,
+                total: this.reduceToArcana(chakra7Physics + chakra7Energy + chakra7Emotions),
+                physicsTarot: ARCANA_DATA[chakra7Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra7Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra7Emotions]?.name || ''
+            },
+            6: {
+                number: 6,
+                ...CHAKRA_DATA[6],
+                physics: chakra6Physics,
+                energy: chakra6Energy,
+                emotions: chakra6Emotions,
+                total: this.reduceToArcana(chakra6Physics + chakra6Energy + chakra6Emotions),
+                physicsTarot: ARCANA_DATA[chakra6Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra6Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra6Emotions]?.name || ''
+            },
+            5: {
+                number: 5,
+                ...CHAKRA_DATA[5],
+                physics: chakra5Physics,
+                energy: chakra5Energy,
+                emotions: chakra5Emotions,
+                total: this.reduceToArcana(chakra5Physics + chakra5Energy + chakra5Emotions),
+                physicsTarot: ARCANA_DATA[chakra5Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra5Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra5Emotions]?.name || ''
+            },
+            4: {
+                number: 4,
+                ...CHAKRA_DATA[4],
+                physics: chakra4Physics,
+                energy: chakra4Energy,
+                emotions: chakra4Emotions,
+                total: this.reduceToArcana(chakra4Physics + chakra4Energy + chakra4Emotions),
+                physicsTarot: ARCANA_DATA[chakra4Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra4Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra4Emotions]?.name || ''
+            },
+            3: {
+                number: 3,
+                ...CHAKRA_DATA[3],
+                physics: chakra3Physics,
+                energy: chakra3Energy,
+                emotions: chakra3Emotions,
+                total: this.reduceToArcana(chakra3Physics + chakra3Energy + chakra3Emotions),
+                physicsTarot: ARCANA_DATA[chakra3Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra3Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra3Emotions]?.name || ''
+            },
+            2: {
+                number: 2,
+                ...CHAKRA_DATA[2],
+                physics: chakra2Physics,
+                energy: chakra2Energy,
+                emotions: chakra2Emotions,
+                total: this.reduceToArcana(chakra2Physics + chakra2Energy + chakra2Emotions),
+                physicsTarot: ARCANA_DATA[chakra2Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra2Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra2Emotions]?.name || ''
+            },
+            1: {
+                number: 1,
+                ...CHAKRA_DATA[1],
+                physics: chakra1Physics,
+                energy: chakra1Energy,
+                emotions: chakra1Emotions,
+                total: this.reduceToArcana(chakra1Physics + chakra1Energy + chakra1Emotions),
+                physicsTarot: ARCANA_DATA[chakra1Physics]?.name || '',
+                energyTarot: ARCANA_DATA[chakra1Energy]?.name || '',
+                emotionsTarot: ARCANA_DATA[chakra1Emotions]?.name || ''
+            }
+        };
+    },
+
+    calculateChakraTotals(chakras) {
+        let totalPhysics = 0;
+        let totalEnergy = 0;
+        let totalEmotions = 0;
+        
+        for (let i = 1; i <= 7; i++) {
+            totalPhysics += chakras[i].physics;
+            totalEnergy += chakras[i].energy;
+            totalEmotions += chakras[i].emotions;
+        }
+        
+        return {
+            physics: this.reduceToArcana(totalPhysics),
+            energy: this.reduceToArcana(totalEnergy),
+            emotions: this.reduceToArcana(totalEmotions),
+            overall: this.reduceToArcana(totalPhysics + totalEnergy + totalEmotions)
+        };
+    },
+
+    getChakraStatus(total) {
+        // Determine if chakra is balanced, overactive, or underactive based on total
+        if (total >= 1 && total <= 7) {
+            return 'underactive';
+        } else if (total >= 8 && total <= 14) {
+            return 'balanced';
+        } else {
+            return 'overactive';
+        }
+    },
+  
+    calculateAll(birthDate, fullName) {
+        const month = birthDate.month;
+        const day = birthDate.day;
+        const year = birthDate.year;
+        const currentYear = new Date().getFullYear();
+        const lifePathResult = this.calculateLifePath(month, day, year);
+        const lifePath = lifePathResult.number;
+        const lifePathSteps = lifePathResult.steps;
+        const destiny = this.calculateDestiny(fullName);
+        const chakras = this.calculateChakras(month, day, year);
+        const chakraTotals = this.calculateChakraTotals(chakras);
+        
+        return {
+            lifePath: lifePath,
+            lifePathSteps: lifePathSteps,
+            destiny: destiny,
+            soulUrge: this.calculateSoulUrge(fullName),
+            personality: this.calculatePersonality(fullName),
+            birthday: this.calculateBirthday(day),
+            maturity: this.calculateMaturity(lifePath, destiny),
+            challenges: this.calculateChallenges(month, day, year),
+            pinnacles: this.calculatePinnacles(month, day, year, lifePath),
+            personalYear: this.calculatePersonalYear(month, day, currentYear),
+            destinyMatrix: this.calculateDestinyMatrix(month, day, year),
+            chakras: chakras,
+            chakraTotals: chakraTotals
+        };
+    },
+  
+    identifyPatterns(calculations) {
+        const patterns = {
+            repeatingNumbers: [],
+            masterNumbers: [],
+            missingNumbers: [],
+            dominantNumbers: []
+        };
+        const allNumbers = [
+            calculations.lifePath,
+            calculations.destiny,
+            calculations.soulUrge,
+            calculations.personality,
+            calculations.birthday.reduced
+        ];
+        Object.values(calculations.destinyMatrix).forEach(num => {
+            allNumbers.push(num);
+        });
+        const counts = {};
+        allNumbers.forEach(num => {
+            const reduced = this.reduceNumber(num, false);
+            counts[reduced] = (counts[reduced] || 0) + 1;
+        });
+        Object.entries(counts).forEach(([num, count]) => {
+            if (count >= 2) {
+                patterns.repeatingNumbers.push({
+                    number: parseInt(num),
+                    count: count
+                });
+            }
+            if (count >= 3) {
+                patterns.dominantNumbers.push(parseInt(num));
+            }
+        });
+        patterns.repeatingNumbers.sort((a, b) => b.count - a.count);
+        [calculations.lifePath, calculations.destiny, calculations.soulUrge, calculations.personality].forEach((num, index) => {
+            if (num === 11 || num === 22 || num === 33) {
+                const positions = ['Life Path', 'Destiny', 'Soul Urge', 'Personality'];
+                patterns.masterNumbers.push({
+                    number: num,
+                    position: positions[index]
+                });
+            }
+        });
+        for (let i = 1; i <= 9; i++) {
+            if (!counts[i]) {
+                patterns.missingNumbers.push(i);
+            }
+        }
+        return patterns;
+    },
+  
+    calculateCompatibility(calcs1, calcs2) {
+        const getScore = (num1, num2) => {
+            const n1 = (num1 === 33) ? 33 : (num1 === 22) ? 22 : (num1 === 11) ? 11 : num1;
+            const n2 = (num2 === 33) ? 33 : (num2 === 22) ? 22 : (num2 === 11) ? 11 : num2;
+            return COMPATIBILITY_MATRIX[n1]?.[n2] || COMPATIBILITY_MATRIX[this.reduceNumber(n1, false)]?.[this.reduceNumber(n2, false)] || 50;
+        };
+        const lifePathScore = getScore(calcs1.lifePath, calcs2.lifePath);
+        const destinyScore = getScore(calcs1.destiny, calcs2.destiny);
+        const soulUrgeScore = getScore(calcs1.soulUrge, calcs2.soulUrge);
+        const personalityScore = getScore(calcs1.personality, calcs2.personality);
+        const overallScore = Math.round(
+            (lifePathScore * 0.35) +
+            (destinyScore * 0.25) +
+            (soulUrgeScore * 0.25) +
+            (personalityScore * 0.15)
+        );
+        return {
+            overall: overallScore,
+            breakdown: {
+                lifePath: { score: lifePathScore, weight: 35 },
+                destiny: { score: destinyScore, weight: 25 },
+                soulUrge: { score: soulUrgeScore, weight: 25 },
+                personality: { score: personalityScore, weight: 15 }
+            },
+            interpretation: this.getCompatibilityInterpretation(overallScore)
+        };
+    },
+  
+    getCompatibilityInterpretation(score) {
+        if (score >= 85) {
+            return {
+                level: "Excellent",
+                description: "You have exceptional compatibility. Your energies naturally harmonize and support each other's growth."
+            };
+        } else if (score >= 70) {
+            return {
+                level: "Good",
+                description: "You have strong compatibility with natural understanding. Some differences add healthy variety."
+            };
+        } else if (score >= 55) {
+            return {
+                level: "Moderate",
+                description: "You have workable compatibility. Success requires understanding and appreciating your differences."
+            };
+        } else if (score >= 40) {
+            return {
+                level: "Challenging",
+                description: "You have challenging compatibility. Growth is possible but requires significant effort and understanding."
+            };
+        } else {
+            return {
+                level: "Difficult",
+                description: "You have difficult compatibility. This pairing requires exceptional commitment to overcome natural friction."
+            };
+        }
+    }
+};
+  
+/**
+* READING GENERATOR
+*/
+const ReadingGenerator = {
+    generateReading(userData, calculations, patterns) {
+        return {
+            userData: userData,
+            calculations: calculations,
+            patterns: patterns,
+            essence: this.generateEssence(calculations, patterns),
+            lifePath: this.generateLifePathReading(calculations.lifePath),
+            destiny: this.generateDestinyReading(calculations.destiny),
+            soulUrge: this.generateSoulUrgeReading(calculations.soulUrge),
+            personality: this.generatePersonalityReading(calculations.personality),
+            matrixReadings: this.generateMatrixReadings(calculations.destinyMatrix),
+            chakraReadings: this.generateChakraReadings(calculations.chakras, calculations.chakraTotals),
+            patternsAnalysis: this.generatePatternsAnalysis(patterns),
+            lifeAreas: this.generateLifeAreaReadings(calculations, patterns),
+            timing: this.generateTimingReading(calculations),
+            reflectionQuestions: this.generateReflectionQuestions(calculations, patterns)
+        };
+    },
+  
+    generateEssence(calculations, patterns) {
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        const destiny = LIFE_PATH_DATA[calculations.destiny];
+        const soulUrge = LIFE_PATH_DATA[calculations.soulUrge];
+        const personality = LIFE_PATH_DATA[calculations.personality];
+  
+        let essence = `You are <strong>${lifePath?.name || 'a unique soul'}</strong> (Life Path ${calculations.lifePath}) `;
+        essence += `with the soul of <strong>${soulUrge?.name || 'depth'}</strong> (${calculations.soulUrge}), `;
+        essence += `here to fulfill your destiny as <strong>${destiny?.name || 'your true self'}</strong> (${calculations.destiny}). `;
+        essence += `The world sees you as <strong>${personality?.name || 'authentic'}</strong> (${calculations.personality}).`;
+  
+        if (patterns.masterNumbers.length > 0) {
+            essence += `<br><br>✦ You carry <strong>Master Number energy</strong> (${patterns.masterNumbers.map(m => m.number).join(', ')}), `;
+            essence += `indicating heightened spiritual potential and responsibility.`;
+        }
+  
+        if (patterns.repeatingNumbers.length > 0) {
+            const dominant = patterns.repeatingNumbers[0];
+            essence += `<br><br>✦ The number <strong>${dominant.number}</strong> appears ${dominant.count} times in your chart, `;
+            essence += `emphasizing <strong>${LIFE_PATH_DATA[dominant.number]?.keywords[0] || 'this energy'}</strong> as a central life theme.`;
+        }
+  
+        return essence;
+    },
+  
+    generateLifePathReading(number) {
+        const data = LIFE_PATH_DATA[number];
+        if (!data) return null;
+        return {
+            number: number,
+            name: data.name,
+            keywords: data.keywords,
+            essence: data.essence,
+            gifts: data.gifts,
+            shadows: data.shadows,
+            lifeLesson: data.lifeLesson,
+            careerPaths: data.careerPaths,
+            relationshipStyle: data.relationshipStyle,
+            healthFocus: data.healthFocus,
+            masterNumberNote: data.masterNumberNote || null
+        };
+    },
+  
+    generateDestinyReading(number) {
+        const data = LIFE_PATH_DATA[number];
+        if (!data) return null;
+        return {
+            number: number,
+            name: data.name,
+            keywords: data.keywords,
+            essence: `Your Destiny Number reveals your potential—who you can become when fully stepping into your power. ` + data.essence,
+            gifts: data.gifts,
+            shadows: data.shadows,
+            expression: `Through your destiny as ${data.name}, you express yourself by ${data.keywords.slice(0, 3).join(', ')}.`,
+            masterNumberNote: data.masterNumberNote || null
+        };
+    },
+  
+    generateSoulUrgeReading(number) {
+        const data = LIFE_PATH_DATA[number];
+        if (!data) return null;
+        return {
+            number: number,
+            name: data.name,
+            keywords: data.keywords,
+            essence: `Your Soul Urge reveals your innermost desires—what your soul truly craves. ` + data.essence,
+            deepDesires: data.keywords.map(k => `Deep desire for ${k}`),
+            hiddenMotivations: `At your core, you are motivated by ${data.keywords[0]} and ${data.keywords[1]}.`,
+            fulfillmentPath: data.lifeLesson
+        };
+    },
+  
+    generatePersonalityReading(number) {
+        const data = LIFE_PATH_DATA[number];
+        if (!data) return null;
+        return {
+            number: number,
+            name: data.name,
+            keywords: data.keywords,
+            essence: `Your Personality Number reveals how others perceive you—your social mask and first impression.`,
+            howOthersSeeYou: `People see you as ${data.keywords.join(', ')}.`,
+            socialGifts: data.gifts.slice(0, 3),
+            potentialMisperceptions: data.shadows.slice(0, 2)
+        };
+    },
+  
+    generateMatrixReadings(matrix) {
+        const readings = {};
+        const positions = {
+            coreSelf: 'Core Self',
+            lifePurpose: 'Life Purpose',
+            talents: 'Talents & Gifts',
+            karma: 'Karma & Challenges',
+            relationships: 'Relationships',
+            money: 'Money & Abundance',
+            family: 'Family & Roots',
+            career: 'Career & Social',
+            spiritual: 'Spiritual Path',
+            comfortZone: 'Comfort Zone',
+            growthPoint: 'Growth Point'
+        };
+        Object.entries(matrix).forEach(([key, arcanaNum]) => {
+            const arcana = ARCANA_DATA[arcanaNum];
+            if (arcana) {
+                readings[key] = {
+                    position: positions[key],
+                    arcanaNumber: arcanaNum,
+                    arcanaName: arcana.name,
+                    keywords: arcana.keywords,
+                    positive: arcana.positive,
+                    negative: arcana.negative,
+                    specific: arcana.chakraInfluence || arcana.positive
+                };
+            }
+        });
+        return readings;
+    },
+
+    generateChakraReadings(chakras, totals) {
+        const readings = [];
+        
+        for (let i = 7; i >= 1; i--) {
+            const chakra = chakras[i];
+            const status = NumerologyCalculator.getChakraStatus(chakra.total);
+            
+            let interpretation = '';
+            if (status === 'balanced') {
+                interpretation = chakra.balanced;
+            } else if (status === 'overactive') {
+                interpretation = chakra.overactive;
+            } else {
+                interpretation = chakra.underactive;
+            }
+            
+            readings.push({
+                ...chakra,
+                status: status,
+                interpretation: interpretation,
+                physicsArcana: ARCANA_DATA[chakra.physics],
+                energyArcana: ARCANA_DATA[chakra.energy],
+                emotionsArcana: ARCANA_DATA[chakra.emotions]
+            });
+        }
+        
+        return {
+            chakras: readings,
+            totals: {
+                ...totals,
+                physicsArcana: ARCANA_DATA[totals.physics],
+                energyArcana: ARCANA_DATA[totals.energy],
+                emotionsArcana: ARCANA_DATA[totals.emotions]
+            }
+        };
+    },
+  
+    generatePatternsAnalysis(patterns) {
+        let analysis = '';
+        if (patterns.masterNumbers.length > 0) {
+            analysis += `<h5>Master Numbers Present</h5>`;
+            analysis += `<p>You carry master number energy, which brings both heightened potential and responsibility:</p><ul>`;
+            patterns.masterNumbers.forEach(m => {
+                analysis += `<li><strong>${m.number}</strong> in your ${m.position} - `;
+                if (m.number === 11) analysis += `The Illuminator energy bringing intuition and inspiration`;
+                if (m.number === 22) analysis += `The Master Builder energy for manifesting grand visions`;
+                if (m.number === 33) analysis += `The Master Teacher energy of compassionate service`;
+                analysis += `</li>`;
+            });
+            analysis += `</ul>`;
+        }
+        if (patterns.repeatingNumbers.length > 0) {
+            analysis += `<h5>Emphasized Energies</h5>`;
+            analysis += `<p>These numbers appear multiple times, strengthening their influence:</p><ul>`;
+            patterns.repeatingNumbers.slice(0, 3).forEach(r => {
+                const data = LIFE_PATH_DATA[r.number];
+                analysis += `<li><strong>${r.number}</strong> (appears ${r.count}x) - ${data?.keywords.slice(0, 3).join(', ') || 'significant emphasis'}</li>`;
+            });
+            analysis += `</ul>`;
+        }
+        if (patterns.missingNumbers.length > 0) {
+            analysis += `<h5>Growth Opportunities</h5>`;
+            analysis += `<p>These numbers are absent from your chart, representing potential growth areas:</p><ul>`;
+            patterns.missingNumbers.forEach(n => {
+                const data = LIFE_PATH_DATA[n];
+                analysis += `<li><strong>${n}</strong> - Developing ${data?.keywords[0] || 'this energy'} may require conscious effort</li>`;
+            });
+            analysis += `</ul>`;
+        }
+        return analysis || '<p>Your chart shows a balanced distribution of energies.</p>';
+    },
+  
+    generateLifeAreaReadings(calculations, patterns) {
+        return {
+            career: this.generateCareerReading(calculations),
+            relationships: this.generateRelationshipReading(calculations),
+            money: this.generateMoneyReading(calculations),
+            health: this.generateHealthReading(calculations),
+            spiritual: this.generateSpiritualReading(calculations)
+        };
+    },
+  
+    generateCareerReading(calculations) {
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        const destiny = LIFE_PATH_DATA[calculations.destiny];
+        const careerArcana = ARCANA_DATA[calculations.destinyMatrix.career];
+        let reading = `<h5>Career Overview</h5>`;
+        reading += `<p>Your Life Path ${calculations.lifePath} combined with the ${careerArcana?.name || 'energies'} in your career position suggests you thrive in roles involving ${lifePath?.keywords.slice(0, 2).join(' and ') || 'your unique gifts'}.</p>`;
+        reading += `<h5>Aligned Career Paths</h5><ul>`;
+        const careers = [...new Set([...(lifePath?.careerPaths || []), ...(destiny?.careerPaths || [])])];
+        careers.slice(0, 6).forEach(c => {
+            reading += `<li>${c}</li>`;
+        });
+        reading += `</ul>`;
+        reading += `<h5>Work Style Strengths</h5><ul>`;
+        (lifePath?.gifts || []).slice(0, 3).forEach(g => {
+            reading += `<li>${g}</li>`;
+        });
+        reading += `</ul>`;
+        return reading;
+    },
+  
+    generateRelationshipReading(calculations) {
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        const soulUrge = LIFE_PATH_DATA[calculations.soulUrge];
+        const relArcana = ARCANA_DATA[calculations.destinyMatrix.relationships];
+        let reading = `<h5>Love Style</h5>`;
+        reading += `<p>${lifePath?.relationshipStyle || 'Your approach to relationships is unique to your energy.'}</p>`;
+        reading += `<h5>What You Truly Need</h5>`;
+        reading += `<p>Your Soul Urge ${calculations.soulUrge} reveals you deeply need ${soulUrge?.keywords.slice(0, 2).join(' and ') || 'authentic connection'} in relationships.</p>`;
+        reading += `<h5>Relationship Karma (${relArcana?.name || 'Your Pattern'})</h5>`;
+        reading += `<p>${relArcana?.positive || 'Your relationships carry important lessons.'}</p>`;
+        reading += `<h5>Compatible Numbers</h5>`;
+        reading += `<p>You tend to harmonize well with Life Paths: `;
+        const compatible = Object.entries(COMPATIBILITY_MATRIX[calculations.lifePath] || {})
+            .filter(([_, score]) => score >= 80)
+            .map(([num, _]) => num)
+            .slice(0, 4);
+        reading += compatible.join(', ') || '2, 6, 8';
+        reading += `</p>`;
+        return reading;
+    },
+  
+    generateMoneyReading(calculations) {
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        const moneyArcana = ARCANA_DATA[calculations.destinyMatrix.money];
+        let reading = `<h5>Abundance Style</h5>`;
+        reading += `<p>${moneyArcana?.positive || 'Your relationship with money is evolving.'}</p>`;
+        const has8 = [calculations.lifePath, calculations.destiny, calculations.soulUrge].includes(8);
+        if (has8) {
+            reading += `<h5>Financial Gift</h5>`;
+            reading += `<p>You have the number 8 in your core chart, giving you natural financial intelligence and manifestation ability.</p>`;
+        }
+        reading += `<h5>Money Lessons</h5>`;
+        reading += `<p>${moneyArcana?.negative || 'Learning to balance material and spiritual values.'}</p>`;
+        reading += `<h5>Wealth Building Approach</h5>`;
+        reading += `<p>With your Life Path ${calculations.lifePath}, build wealth through ${lifePath?.keywords[0] || 'your unique gifts'} and ${lifePath?.keywords[1] || 'dedication'}.</p>`;
+        return reading;
+    },
+  
+    generateHealthReading(calculations) {
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        let reading = `<h5>Health Focus Areas</h5>`;
+        reading += `<p>${lifePath?.healthFocus || 'Pay attention to stress management and energy balance.'}</p>`;
+        reading += `<h5>Energy Management</h5><ul>`;
+        reading += `<li>Your ${calculations.lifePath} energy needs regular grounding and centering</li>`;
+        reading += `<li>Watch for ${lifePath?.shadows[0]?.toLowerCase() || 'imbalance'} affecting your wellbeing</li>`;
+        reading += `<li>Self-care aligned with your ${lifePath?.keywords[0] || 'nature'} supports health</li>`;
+        reading += `</ul>`;
+        return reading;
+    },
+  
+    generateSpiritualReading(calculations) {
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        const spiritArcana = ARCANA_DATA[calculations.destinyMatrix.spiritual];
+        let reading = `<h5>Spiritual Path</h5>`;
+        reading += `<p>The ${spiritArcana?.name || 'energy'} guides your spiritual journey: ${spiritArcana?.positive || 'seeking deeper meaning and purpose.'}</p>`;
+        reading += `<h5>Spiritual Lessons</h5>`;
+        reading += `<p>${lifePath?.lifeLesson || 'Your path involves continuous growth and self-discovery.'}</p>`;
+        reading += `<h5>Recommended Practices</h5><ul>`;
+        reading += `<li>Practices that develop ${lifePath?.keywords[0] || 'awareness'}</li>`;
+        reading += `<li>Meditation styles aligned with your ${lifePath?.name || 'unique'} nature</li>`;
+        reading += `<li>Service that expresses your ${calculations.destiny} destiny</li>`;
+        reading += `</ul>`;
+        return reading;
+    },
+  
+    generateTimingReading(calculations) {
+        const personalYear = PERSONAL_YEAR_DATA[calculations.personalYear];
+        const currentYear = new Date().getFullYear();
+        let reading = {
+            personalYear: {
+                number: calculations.personalYear,
+                theme: personalYear?.theme || `Year of ${calculations.personalYear}`,
+                overview: personalYear?.overview || 'A year of growth and learning.',
+                opportunities: personalYear?.opportunities || [],
+                challenges: personalYear?.challenges || [],
+                advice: personalYear?.advice || 'Stay open to the lessons this year brings.'
+            },
+            currentPinnacle: null,
+            upcomingYears: []
+        };
+        if (calculations.pinnacles && calculations.pinnacles.length > 0) {
+            reading.currentPinnacle = {
+                number: calculations.pinnacles[0].number,
+                ageRange: calculations.pinnacles[0].ageRange,
+                theme: LIFE_PATH_DATA[calculations.pinnacles[0].number]?.name || `Energy of ${calculations.pinnacles[0].number}`
+            };
+        }
+        for (let i = 1; i <= 3; i++) {
+            const futureYear = currentYear + i;
+            let futurePersonalYear = (calculations.personalYear + i) % 9;
+            if (futurePersonalYear === 0) futurePersonalYear = 9;
+            reading.upcomingYears.push({
+                year: futureYear,
+                personalYear: futurePersonalYear,
+                theme: PERSONAL_YEAR_DATA[futurePersonalYear]?.theme || `Year of ${futurePersonalYear}`
+            });
+        }
+        return reading;
+    },
+  
+    generateReflectionQuestions(calculations, patterns) {
+        const questions = [];
+        const lifePath = LIFE_PATH_DATA[calculations.lifePath];
+        const soulUrge = LIFE_PATH_DATA[calculations.soulUrge];
+        questions.push(`As a ${lifePath?.name || 'person with your energy'}, where in your life are you most expressing ${lifePath?.keywords[0] || 'your gifts'}?`);
+        if (lifePath?.shadows[0]) {
+            questions.push(`How does ${lifePath.shadows[0].toLowerCase()} show up in your life, and what would it look like to transform this pattern?`);
+        }
+        questions.push(`Your soul deeply craves ${soulUrge?.keywords[0] || 'fulfillment'}. Are you honoring this need, or suppressing it?`);
+        if (patterns.masterNumbers.length > 0) {
+            questions.push(`As someone carrying master number energy (${patterns.masterNumbers[0].number}), how are you handling the intensity of your potential?`);
+        }
+        if (patterns.missingNumbers.length > 0) {
+            const missing = patterns.missingNumbers[0];
+            const missingData = LIFE_PATH_DATA[missing];
+            questions.push(`The number ${missing} (${missingData?.keywords[0] || 'this energy'}) is absent from your chart. How might developing this quality serve your growth?`);
+        }
+        questions.push(`Looking at your chakra energy, which energy center feels most blocked or underactive? What might help open it?`);
+        questions.push(`If you fully trusted your path, what would you do differently starting tomorrow?`);
+        questions.push(`Who in your life sees ALL of you—not just the parts you're comfortable showing?`);
+        return questions;
+    }
+};
+  
+/**
+* MAIN APPLICATION
+*/
+document.addEventListener('DOMContentLoaded', function() {
+    initializeApp();
+});
+  
+let currentReading = null;
+let currentUserData = null;
+  
+function initializeApp() {
+    populateDateDropdowns();
+    setupEventListeners();
+    setupTabNavigation();
+}
+  
+function populateDateDropdowns() {
+    const daySelects = document.querySelectorAll('#birth-day, #partner-birth-day');
+    daySelects.forEach(select => {
+        for (let i = 1; i <= 31; i++) {
+            const option = document.createElement('option');
+            option.value = i;
+            option.textContent = i;
+            select.appendChild(option);
+        }
+    });
+    const yearSelects = document.querySelectorAll('#birth-year, #partner-birth-year');
+    const currentYear = new Date().getFullYear();
+    yearSelects.forEach(select => {
+        for (let year = currentYear; year >= 1920; year--) {
+            const option = document.createElement('option');
+            option.value = year;
+            option.textContent = year;
+            select.appendChild(option);
+        }
+    });
+}
+  
+function setupEventListeners() {
+    const form = document.getElementById('numerology-form');
+    form.addEventListener('submit', handleFormSubmit);
+    const compatForm = document.getElementById('compatibility-form');
+    if (compatForm) {
+        compatForm.addEventListener('submit', handleCompatibilitySubmit);
+    }
+}
+  
+function setupTabNavigation() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const tabId = this.getAttribute('data-tab');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            const activeContent = document.getElementById(`${tabId}-content`);
+            if (activeContent) {
+                activeContent.classList.add('active');
+            }
+        });
+    });
+}
+  
+async function handleFormSubmit(e) {
+    e.preventDefault();
+    const month = parseInt(document.getElementById('birth-month').value);
+    const day = parseInt(document.getElementById('birth-day').value);
+    const year = parseInt(document.getElementById('birth-year').value);
+    const fullName = document.getElementById('full-name').value.trim();
+    const currentName = document.getElementById('current-name').value.trim();
+    if (!month || !day || !year || !fullName) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    currentUserData = {
+        birthDate: { month, day, year },
+        fullName: fullName,
+        currentName: currentName || fullName
+    };
+    showLoading();
+    await simulateLoading();
+    const calculations = NumerologyCalculator.calculateAll(
+        currentUserData.birthDate,
+        currentUserData.fullName
+    );
+    const patterns = NumerologyCalculator.identifyPatterns(calculations);
+    currentReading = ReadingGenerator.generateReading(
+        currentUserData,
+        calculations,
+        patterns
+    );
+    hideLoading();
+    displayResults();
+}
+  
+function showLoading() {
+    const overlay = document.getElementById('loading-overlay');
+    overlay.classList.remove('hidden');
+    const steps = overlay.querySelectorAll('.step');
+    steps.forEach((step, index) => {
+        step.classList.remove('active', 'completed');
+    });
+    steps[0].classList.add('active');
+}
+  
+function simulateLoading() {
+    return new Promise(resolve => {
+        const steps = document.querySelectorAll('.loading-steps .step');
+        let currentStep = 0;
+        const interval = setInterval(() => {
+            if (currentStep > 0) {
+                steps[currentStep - 1].classList.remove('active');
+                steps[currentStep - 1].classList.add('completed');
+            }
+            if (currentStep < steps.length) {
+                steps[currentStep].classList.add('active');
+                currentStep++;
+            } else {
+                clearInterval(interval);
+                setTimeout(resolve, 500);
+            }
+        }, 500);
+    });
+}
+  
+function hideLoading() {
+    const overlay = document.getElementById('loading-overlay');
+    overlay.classList.add('hidden');
+}
+  
+function displayResults() {
+    document.getElementById('input-section').classList.add('hidden');
+    document.getElementById('results-section').classList.remove('hidden');
+    document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('user-name-display').textContent = currentUserData.fullName;
+    document.getElementById('user-birthdate-display').textContent = formatBirthDate(currentUserData.birthDate);
+    populateCalculationBreakdown();
+    populateCoreNumbers();
+    document.getElementById('essence-content').innerHTML = `<p>${currentReading.essence}</p>`;
+    populateDestinyMatrix();
+    populateChakraSection();
+    populateLifePathTab();
+    populateDestinyTab();
+    populateSoulUrgeTab();
+    populatePersonalityTab();
+    populateChakrasTab();
+    populatePatternsTab();
+    populateLifeAreasTab();
+    populateTimingTab();
+    populateReflectionQuestions();
+    document.getElementById('compatibility-section').classList.remove('hidden');
+}
+  
+function formatBirthDate(birthDate) {
+    const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'];
+    return `${months[birthDate.month - 1]} ${birthDate.day}, ${birthDate.year}`;
+}
+  
+function populateCalculationBreakdown() {
+    const container = document.getElementById('calculation-breakdown');
+    const steps = currentReading.calculations.lifePathSteps;
+    let html = `<strong>Life Path Calculation for ${formatBirthDate(currentUserData.birthDate)}:</strong><br>`;
+    steps.forEach(step => {
+        html += `<div class="calc-step">${step.description}</div>`;
+    });
+    html += `<div class="calc-result">Life Path Number: ${currentReading.calculations.lifePath}</div>`;
+    container.innerHTML = html;
+}
+  
+function toggleCalculationBreakdown() {
+    const container = document.getElementById('calculation-breakdown');
+    container.classList.toggle('hidden');
+}
+  
+function populateCoreNumbers() {
+    const grid = document.getElementById('core-numbers-grid');
+    const calcs = currentReading.calculations;
+    const numbers = [
+        { label: 'Life Path', value: calcs.lifePath, name: LIFE_PATH_DATA[calcs.lifePath]?.name },
+        { label: 'Destiny', value: calcs.destiny, name: LIFE_PATH_DATA[calcs.destiny]?.name },
+        { label: 'Soul Urge', value: calcs.soulUrge, name: LIFE_PATH_DATA[calcs.soulUrge]?.name },
+        { label: 'Personality', value: calcs.personality, name: LIFE_PATH_DATA[calcs.personality]?.name }
+    ];
+    grid.innerHTML = numbers.map(num => {
+        const isMaster = [11, 22, 33].includes(num.value);
+        const keywords = LIFE_PATH_DATA[num.value]?.keywords.slice(0, 3) || [];
+        return `
+            <div class="number-card ${isMaster ? 'master-number' : ''}" onclick="scrollToTab('${num.label.toLowerCase().replace(' ', '-')}')">
+                <div class="number-value">${num.value}</div>
+                <div class="number-label">${num.label}</div>
+                <div class="number-name">${num.name || ''}</div>
+                <div class="number-keywords">
+                    ${keywords.map(k => `<span class="keyword">${k}</span>`).join('')}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+  
+function populateDestinyMatrix() {
+    const matrix = document.getElementById('destiny-matrix');
+    const legend = document.getElementById('matrix-legend');
+    const matrixData = currentReading.calculations.destinyMatrix;
+    const positions = [
+        { key: 'lifePurpose', class: 'top', label: 'Purpose' },
+        { key: 'talents', class: 'top-left', label: 'Talents' },
+        { key: 'relationships', class: 'top-right', label: 'Love' },
+        { key: 'career', class: 'left', label: 'Career' },
+        { key: 'coreSelf', class: 'center', label: 'Core' },
+        { key: 'spiritual', class: 'right', label: 'Spirit' },
+        { key: 'money', class: 'bottom-left', label: 'Money' },
+        { key: 'family', class: 'bottom-right', label: 'Family' },
+        { key: 'karma', class: 'bottom', label: 'Karma' }
+    ];
+    matrix.innerHTML = `
+        <div class="matrix-lines">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <line x1="50" y1="15" x2="25" y2="30" />
+                <line x1="50" y1="15" x2="75" y2="30" />
+                <line x1="25" y1="30" x2="50" y2="50" />
+                <line x1="75" y1="30" x2="50" y2="50" />
+                <line x1="15" y1="50" x2="50" y2="50" />
+                <line x1="85" y1="50" x2="50" y2="50" />
+                <line x1="50" y1="50" x2="25" y2="70" />
+                <line x1="50" y1="50" x2="75" y2="70" />
+                <line x1="25" y1="70" x2="50" y2="85" />
+                <line x1="75" y1="70" x2="50" y2="85" />
+            </svg>
+        </div>
+        ${positions.map(pos => `
+            <div class="matrix-point ${pos.class}" data-position="${pos.key}" onclick="showMatrixDetail('${pos.key}')">
+                ${matrixData[pos.key]}
+                <span class="point-label">${pos.label}</span>
+            </div>
+        `).join('')}
+    `;
+    legend.innerHTML = `
+        <h4 class="legend-title">Matrix Positions</h4>
+        ${positions.map(pos => {
+            const arcana = ARCANA_DATA[matrixData[pos.key]];
+            return `
+                <div class="legend-item" onclick="showMatrixDetail('${pos.key}')">
+                    <div class="legend-number">${matrixData[pos.key]}</div>
+                    <div class="legend-info">
+                        <div class="legend-position">${pos.label}</div>
+                        <div class="legend-name">${arcana?.name || ''}</div>
+                    </div>
+                </div>
+            `;
+        }).join('')}
+    `;
+}
+
+function populateChakraSection() {
+    const grid = document.getElementById('chakra-grid');
+    const totalsContainer = document.getElementById('chakra-totals');
+    const chakraReadings = currentReading.chakraReadings;
+    
+    // Populate chakra cards
+    grid.innerHTML = chakraReadings.chakras.map(chakra => `
+        <div class="chakra-card chakra-${chakra.number}">
+            <div class="chakra-header">
+                <div class="chakra-symbol">${chakra.number}</div>
+                <div class="chakra-info">
+                    <h4>${chakra.name}</h4>
+                    <div class="chakra-sanskrit">${chakra.sanskrit}</div>
+                    <div class="chakra-location">📍 ${chakra.location}</div>
+                </div>
+            </div>
+            <div class="chakra-values">
+                <div class="chakra-value-item">
+                    <span class="chakra-value-label">Physical</span>
+                    <span class="chakra-value-number">${chakra.physics}</span>
+                    <span class="chakra-value-arcana">${chakra.physicsTarot}</span>
+                </div>
+                <div class="chakra-value-item">
+                    <span class="chakra-value-label">Energy</span>
+                    <span class="chakra-value-number">${chakra.energy}</span>
+                    <span class="chakra-value-arcana">${chakra.energyTarot}</span>
+                </div>
+                <div class="chakra-value-item">
+                    <span class="chakra-value-label">Emotional</span>
+                    <span class="chakra-value-number">${chakra.emotions}</span>
+                    <span class="chakra-value-arcana">${chakra.emotionsTarot}</span>
+                </div>
+            </div>
+            <div class="chakra-meaning">
+                <strong>${chakra.meaning}:</strong> ${chakra.interpretation}
+            </div>
+            <span class="chakra-status ${chakra.status}">${chakra.status}</span>
+        </div>
+    `).join('');
+    
+    // Populate totals
+    const totals = chakraReadings.totals;
+    totalsContainer.innerHTML = `
+        <div class="chakra-total-item">
+            <div class="chakra-total-label">Physical Total</div>
+            <div class="chakra-total-value">${totals.physics}</div>
+            <div class="chakra-total-meaning">${totals.physicsArcana?.name || ''}</div>
+        </div>
+        <div class="chakra-total-item">
+            <div class="chakra-total-label">Energy Total</div>
+            <div class="chakra-total-value">${totals.energy}</div>
+            <div class="chakra-total-meaning">${totals.energyArcana?.name || ''}</div>
+        </div>
+        <div class="chakra-total-item">
+            <div class="chakra-total-label">Emotional Total</div>
+            <div class="chakra-total-value">${totals.emotions}</div>
+            <div class="chakra-total-meaning">${totals.emotionsArcana?.name || ''}</div>
+        </div>
+    `;
+}
+  
+function showMatrixDetail(positionKey) {
+    const matrixReading = currentReading.matrixReadings[positionKey];
+    if (!matrixReading) return;
+    const content = `
+        <h3>${matrixReading.position}: ${matrixReading.arcanaName} (${matrixReading.arcanaNumber})</h3>
+        <p><strong>Keywords:</strong> ${matrixReading.keywords.join(', ')}</p>
+        <h4>Positive Expression</h4>
+        <p>${matrixReading.positive}</p>
+        <h4>Shadow/Challenge</h4>
+        <p>${matrixReading.negative}</p>
+        <h4>In This Position</h4>
+        <p>${matrixReading.specific}</p>
+    `;
+    showModal(content);
+}
+  
+function populateLifePathTab() {
+    const content = document.getElementById('life-path-content');
+    const reading = currentReading.lifePath;
+    if (!reading) {
+        content.innerHTML = '<p>Life Path data not available for this number.</p>';
+        return;
+    }
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Life Path ${reading.number}: ${reading.name}</h4>
+            <div class="number-badge">
+                <span class="badge-number">${reading.number}</span>
+                <span>${reading.keywords.join(' • ')}</span>
+            </div>
+        </div>
+        <div class="reading-section">
+            <h5>The Essence</h5>
+            <p>${reading.essence}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Your Gifts</h5>
+            <ul>
+                ${reading.gifts.map(g => `<li>${g}</li>`).join('')}
+            </ul>
+        </div>
+        <div class="reading-section">
+            <h5>Shadow Tendencies</h5>
+            <ul>
+                ${reading.shadows.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+        </div>
+        <div class="reading-section">
+            <h5>Your Life Lesson</h5>
+            <p>${reading.lifeLesson}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Relationship Style</h5>
+            <p>${reading.relationshipStyle}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Health Focus</h5>
+            <p>${reading.healthFocus}</p>
+        </div>
+        ${reading.masterNumberNote ? `
+            <div class="reading-section">
+                <h5>Master Number Note</h5>
+                <p>${reading.masterNumberNote}</p>
+            </div>
+        ` : ''}
+    `;
+}
+  
+function populateDestinyTab() {
+    const content = document.getElementById('destiny-content');
+    const reading = currentReading.destiny;
+    if (!reading) {
+        content.innerHTML = '<p>Destiny data not available for this number.</p>';
+        return;
+    }
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Destiny ${reading.number}: ${reading.name}</h4>
+            <div class="number-badge">
+                <span class="badge-number">${reading.number}</span>
+                <span>${reading.keywords.join(' • ')}</span>
+            </div>
+        </div>
+        <div class="reading-section">
+            <h5>Your Destiny</h5>
+            <p>${reading.essence}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Potential to Develop</h5>
+            <ul>
+                ${reading.gifts.map(g => `<li>${g}</li>`).join('')}
+            </ul>
+        </div>
+        <div class="reading-section">
+            <h5>Challenges to Overcome</h5>
+            <ul>
+                ${reading.shadows.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+        </div>
+        <div class="reading-section">
+            <h5>Expression</h5>
+            <p>${reading.expression}</p>
+        </div>
+    `;
+}
+  
+function populateSoulUrgeTab() {
+    const content = document.getElementById('soul-urge-content');
+    const reading = currentReading.soulUrge;
+    if (!reading) {
+        content.innerHTML = '<p>Soul Urge data not available for this number.</p>';
+        return;
+    }
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Soul Urge ${reading.number}: ${reading.name}</h4>
+            <div class="number-badge">
+                <span class="badge-number">${reading.number}</span>
+                <span>${reading.keywords.join(' • ')}</span>
+            </div>
+        </div>
+        <div class="reading-section">
+            <h5>Your Deepest Desires</h5>
+            <p>${reading.essence}</p>
+        </div>
+        <div class="reading-section">
+            <h5>What Your Soul Craves</h5>
+            <ul>
+                ${reading.deepDesires.map(d => `<li>${d}</li>`).join('')}
+            </ul>
+        </div>
+        <div class="reading-section">
+            <h5>Hidden Motivations</h5>
+            <p>${reading.hiddenMotivations}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Path to Fulfillment</h5>
+            <p>${reading.fulfillmentPath}</p>
+        </div>
+    `;
+}
+  
+function populatePersonalityTab() {
+    const content = document.getElementById('personality-content');
+    const reading = currentReading.personality;
+    if (!reading) {
+        content.innerHTML = '<p>Personality data not available for this number.</p>';
+        return;
+    }
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Personality ${reading.number}: ${reading.name}</h4>
+            <div class="number-badge">
+                <span class="badge-number">${reading.number}</span>
+                <span>${reading.keywords.join(' • ')}</span>
+            </div>
+        </div>
+        <div class="reading-section">
+            <h5>Your Public Image</h5>
+            <p>${reading.essence}</p>
+        </div>
+        <div class="reading-section">
+            <h5>How Others See You</h5>
+            <p>${reading.howOthersSeeYou}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Social Gifts</h5>
+            <ul>
+                ${reading.socialGifts.map(g => `<li>${g}</li>`).join('')}
+            </ul>
+        </div>
+        <div class="reading-section">
+            <h5>Potential Misperceptions</h5>
+            <ul>
+                ${reading.potentialMisperceptions.map(m => `<li>${m}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+}
+
+function populateChakrasTab() {
+    const content = document.getElementById('chakras-content');
+    const chakraReadings = currentReading.chakraReadings;
+    
+    let html = `
+        <div class="reading-header">
+            <h4>Chakra Energy Analysis</h4>
+            <p>Your birth date creates a unique energy signature across your seven chakras. Each value is derived from your birth date using the Destiny Matrix system.</p>
+        </div>
+    `;
+    
+    chakraReadings.chakras.forEach(chakra => {
+        html += `
+            <div class="reading-section">
+                <h5>${chakra.name} (${chakra.sanskrit})</h5>
+                <p><strong>Location:</strong> ${chakra.location} | <strong>Element:</strong> ${chakra.element}</p>
+                <p><strong>Themes:</strong> ${chakra.themes.join(', ')}</p>
+                <p><strong>Status:</strong> <span class="chakra-status ${chakra.status}" style="display: inline-block;">${chakra.status}</span></p>
+                <p>${chakra.interpretation}</p>
+                <div style="margin-top: 1rem; padding: 1rem; background: rgba(139, 92, 246, 0.1); border-radius: 8px;">
+                    <p><strong>Physical (${chakra.physics} - ${chakra.physicsTarot}):</strong> ${chakra.physicsArcana?.chakraInfluence || chakra.physicsArcana?.positive || ''}</p>
+                    <p><strong>Energy (${chakra.energy} - ${chakra.energyTarot}):</strong> ${chakra.energyArcana?.chakraInfluence || chakra.energyArcana?.positive || ''}</p>
+                    <p><strong>Emotional (${chakra.emotions} - ${chakra.emotionsTarot}):</strong> ${chakra.emotionsArcana?.chakraInfluence || chakra.emotionsArcana?.positive || ''}</p>
+                </div>
+            </div>
+        `;
+    });
+    
+    // Add totals interpretation
+    const totals = chakraReadings.totals;
+    html += `
+        <div class="reading-section">
+            <h5>Overall Energy Summary</h5>
+            <p><strong>Physical Body Total (${totals.physics} - ${totals.physicsArcana?.name || ''}):</strong> ${totals.physicsArcana?.positive || 'Your physical body carries this energy signature.'}</p>
+            <p><strong>Life Force Total (${totals.energy} - ${totals.energyArcana?.name || ''}):</strong> ${totals.energyArcana?.positive || 'Your vital energy flows with this pattern.'}</p>
+            <p><strong>Emotional Body Total (${totals.emotions} - ${totals.emotionsArcana?.name || ''}):</strong> ${totals.emotionsArcana?.positive || 'Your emotional energy resonates at this frequency.'}</p>
+        </div>
+    `;
+    
+    content.innerHTML = html;
+}
+  
+function populatePatternsTab() {
+    const content = document.getElementById('patterns-content');
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Patterns in Your Chart</h4>
+        </div>
+        <div class="reading-section">
+            ${currentReading.patternsAnalysis}
+        </div>
+    `;
+}
+  
+function populateLifeAreasTab() {
+    const content = document.getElementById('life-areas-content');
+    const areas = currentReading.lifeAreas;
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Life Area Guidance</h4>
+        </div>
+        <div class="expandable-section open">
+            <div class="expandable-header" onclick="toggleExpandable(this)">
+                <h5>💼 Career & Purpose</h5>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="expandable-content">
+                ${areas.career}
+            </div>
+        </div>
+        <div class="expandable-section">
+            <div class="expandable-header" onclick="toggleExpandable(this)">
+                <h5>💕 Relationships & Love</h5>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="expandable-content">
+                ${areas.relationships}
+            </div>
+        </div>
+        <div class="expandable-section">
+            <div class="expandable-header" onclick="toggleExpandable(this)">
+                <h5>💰 Money & Abundance</h5>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="expandable-content">
+                ${areas.money}
+            </div>
+        </div>
+        <div class="expandable-section">
+            <div class="expandable-header" onclick="toggleExpandable(this)">
+                <h5>🌿 Health & Wellbeing</h5>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="expandable-content">
+                ${areas.health}
+            </div>
+        </div>
+        <div class="expandable-section">
+            <div class="expandable-header" onclick="toggleExpandable(this)">
+                <h5>✨ Spiritual Growth</h5>
+                <span class="expand-icon">▼</span>
+            </div>
+            <div class="expandable-content">
+                ${areas.spiritual}
+            </div>
+        </div>
+    `;
+}
+  
+function toggleExpandable(header) {
+    const section = header.parentElement;
+    section.classList.toggle('open');
+}
+  
+function populateTimingTab() {
+    const content = document.getElementById('timing-content');
+    const timing = currentReading.timing;
+    const currentYear = new Date().getFullYear();
+    content.innerHTML = `
+        <div class="reading-header">
+            <h4>Your Current Timing</h4>
+        </div>
+        <div class="reading-section">
+            <h5>Personal Year ${currentYear}: ${timing.personalYear.number}</h5>
+            <p><strong>${timing.personalYear.theme}</strong></p>
+            <p>${timing.personalYear.overview}</p>
+            <h5 style="margin-top: 1.5rem;">Opportunities This Year</h5>
+            <ul>
+                ${timing.personalYear.opportunities.map(o => `<li>${o}</li>`).join('')}
+            </ul>
+            <h5>Challenges to Navigate</h5>
+            <ul>
+                ${timing.personalYear.challenges.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+            <h5>Advice</h5>
+            <p>${timing.personalYear.advice}</p>
+        </div>
+        <div class="reading-section">
+            <h5>Upcoming Years</h5>
+            <div class="upcoming-years">
+                ${timing.upcomingYears.map(y => `
+                    <div class="upcoming-year" style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border-light);">
+                        <strong>${y.year}</strong>: Personal Year ${y.personalYear} - ${y.theme}
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+  
+function populateReflectionQuestions() {
+    const container = document.getElementById('reflection-questions');
+    const questions = currentReading.reflectionQuestions;
+    container.innerHTML = questions.map((q, i) => `
+        <div class="reflection-question">
+            <span class="question-number">${i + 1}</span>
+            <span class="question-text">${q}</span>
+        </div>
+    `).join('');
+}
+  
+async function handleCompatibilitySubmit(e) {
+    e.preventDefault();
+    const month = parseInt(document.getElementById('partner-birth-month').value);
+    const day = parseInt(document.getElementById('partner-birth-day').value);
+    const year = parseInt(document.getElementById('partner-birth-year').value);
+    const name = document.getElementById('partner-name').value.trim();
+    if (!month || !day || !year || !name) {
+        alert('Please fill in all partner details.');
+        return;
+    }
+    const partnerCalcs = NumerologyCalculator.calculateAll(
+        { month, day, year },
+        name
+    );
+    const compatibility = NumerologyCalculator.calculateCompatibility(
+        currentReading.calculations,
+        partnerCalcs
+    );
+    displayCompatibilityResults(compatibility, name);
+}
+  
+function displayCompatibilityResults(compatibility, partnerName) {
+    const container = document.getElementById('compatibility-results');
+    container.classList.remove('hidden');
+    container.innerHTML = `
+        <div class="compatibility-score">
+            <div class="score-circle">
+                <div class="score-value">${compatibility.overall}%</div>
+                <div class="score-label">Match</div>
+            </div>
+            <h4>${compatibility.interpretation.level} Compatibility</h4>
+            <p>${compatibility.interpretation.description}</p>
+        </div>
+        <div class="compatibility-breakdown">
+            ${Object.entries(compatibility.breakdown).map(([key, data]) => `
+                <div class="breakdown-item">
+                    <h5>${key.replace(/([A-Z])/g, ' $1').trim()}</h5>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill" style="width: ${data.score}%"></div>
+                    </div>
+                    <div class="breakdown-score">${data.score}%</div>
+                </div>
+            `).join('')}
+        </div>
+    `;
+    container.scrollIntoView({ behavior: 'smooth' });
+}
+  
+function scrollToForm() {
+    document.getElementById('input-section').scrollIntoView({ behavior: 'smooth' });
+}
+  
+function scrollToTab(tabId) {
+    const tabButton = document.querySelector(`[data-tab="${tabId}"]`);
+    if (tabButton) {
+        tabButton.click();
+    }
+    document.querySelector('.detailed-readings').scrollIntoView({ behavior: 'smooth' });
+}
+  
+function showModal(content) {
+    const modal = document.getElementById('modal');
+    const modalBody = document.getElementById('modal-body');
+    modalBody.innerHTML = content;
+    modal.classList.remove('hidden');
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+}
+  
+function closeModal() {
+    document.getElementById('modal').classList.add('hidden');
+}
+  
+function startNewReading() {
+    document.getElementById('numerology-form').reset();
+    document.getElementById('results-section').classList.add('hidden');
+    document.getElementById('compatibility-section').classList.add('hidden');
+    document.getElementById('input-section').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    currentReading = null;
+    currentUserData = null;
+}
+  
+function generatePDF() {
+    alert('PDF generation would be implemented with jsPDF or html2pdf library.\n\nFor now, you can use your browser\'s Print function (Ctrl+P or Cmd+P) and save as PDF.');
+    window.print();
+}
+  
+function shareReading() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Numerology Reading',
+            text: `Check out my numerology reading! I'm a Life Path ${currentReading.calculations.lifePath} - ${currentReading.lifePath?.name || 'Master Number'}.`,
+            url: window.location.href
+        });
+    } else {
+        const text = `My Numerology Reading:\nLife Path: ${currentReading.calculations.lifePath} - ${currentReading.lifePath?.name || 'Master Number'}\nDestiny: ${currentReading.calculations.destiny} - ${currentReading.destiny?.name || ''}\nSoul Urge: ${currentReading.calculations.soulUrge} - ${currentReading.soulUrge?.name || ''}`;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Reading summary copied to clipboard!');
+        });
+    }
+}
+  
+function showAbout() {
+    showModal(`
+        <h3>About Numerology & Chakras</h3>
+        <p>Numerology is the study of the mystical significance of numbers. It's based on the belief that numbers carry vibrations that influence our lives and personalities.</p>
+        <p>This reading combines traditional Pythagorean numerology with the modern Destiny Matrix system and chakra energy analysis to provide a comprehensive view of your energetic blueprint.</p>
+        <h4>Chakra Energy System:</h4>
+        <p>The seven chakras are energy centers in your body, each governing different aspects of your physical, emotional, and spiritual wellbeing. Your birth date creates a unique energy signature that influences how each chakra functions.</p>
+        <ul>
+            <li><strong>Root (1)</strong> - Security & Foundation</li>
+            <li><strong>Sacral (2)</strong> - Creativity & Emotions</li>
+            <li><strong>Solar Plexus (3)</strong> - Personal Power</li>
+            <li><strong>Heart (4)</strong> - Love & Compassion</li>
+            <li><strong>Throat (5)</strong> - Expression & Truth</li>
+            <li><strong>Third Eye (6)</strong> - Intuition & Insight</li>
+            <li><strong>Crown (7)</strong> - Spiritual Connection</li>
+        </ul>
+        <p><em>Note: This reading is for entertainment and self-reflection purposes.</em></p>
+    `);
+}
+  
+function showPrivacy() {
+    showModal(`
+        <h3>Privacy Policy</h3>
+        <p>Your privacy matters to us. Here's how we handle your data:</p>
+        <ul>
+            <li>All calculations are performed locally in your browser</li>
+            <li>We do not store your birth date or name on any server</li>
+            <li>No personal information is transmitted or saved</li>
+            <li>Your reading exists only in your browser session</li>
+        </ul>
+        <p>When you close or refresh the page, all data is cleared.</p>
+    `);
+}
+  
+function showContact() {
+    showModal(`
+        <h3>Contact Us</h3>
+        <p>Have questions or feedback about your reading?</p>
+        <p>Email: hello@cosmicblueprint.com</p>
+        <p>We'd love to hear from you!</p>
+    `);
+}
+  </script>
+</body>
+</html>
